@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pathways 2 R&amp;W – Unit 8: Building Wonders (Tr. 142–152)</title>
+    <style>
+        :root {
+            --pink-main: #f1c0e8;
+            --pink-bar: #f6d8f0;
+            --pink-bar-border: #e9bddf;
+            --pink-soft: #fdf4fc;
+            --pink-tint: #fae8f7;
+            --pink-border: #e5a4d9;
+            --pink-deep: #9d2b84;
+            --pink-btn: #c039a2;
+            --pink-btn-hover: #a62b8b;
+            --blue-hover-bg: #dbeafe;
+            --blue-hover-border: #1d4ed8;
+            --blue-hover-text: #1e3a8a;
+            --blue-hover-shadow: rgba(29, 78, 216, 0.28);
+            --bg: #ffffff;
+            --surface-elevated: #ffffff;
+            --card: #ffffff;
+            --text: #2d1428;
+            --subtext: #54284b;
+            --muted: #6e4c67;
+            --border: #edd3e8;
+            --ok: #15803d;
+            --ok-bg: #f0fdf4;
+            --no: #be123c;
+            --no-bg: #fff1f2;
+        }
+
+        body.dark-theme {
+            --pink-main: #4a2243;
+            --pink-bar: #231722;
+            --pink-bar-border: #472842;
+            --pink-soft: #1e1922;
+            --pink-tint: #281b26;
+            --pink-border: #7c3f70;
+            --pink-deep: #f4a8e4;
+            --pink-btn: #a82e8e;
+            --pink-btn-hover: #8f2378;
+            --blue-hover-bg: #1e3a8a;
+            --blue-hover-border: #60a5fa;
+            --blue-hover-text: #eff6ff;
+            --blue-hover-shadow: rgba(37, 99, 235, 0.36);
+            --bg: #121216;
+            --surface-elevated: #17171d;
+            --card: #1b1b22;
+            --text: #f4eef6;
+            --subtext: #d8bfd6;
+            --muted: #b79ab5;
+            --border: #332734;
+            --ok: #4ade80;
+            --ok-bg: #13281b;
+            --no: #fb7185;
+            --no-bg: #2b141a;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(29, 78, 216, 0.16);
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 16.5px;
+            line-height: 1.65;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.2s ease, color 0.2s ease, font-size 0.18s ease;
+        }
+
+            body.projector-zoom {
+                font-size: 19px;
+            }
+
+                body.projector-zoom .card h3 {
+                    font-size: 20.5px;
+                }
+
+                body.projector-zoom .sec-title-row h2 {
+                    font-size: 25px;
+                }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--pink-bar);
+            color: var(--text);
+            border-bottom: 2px solid var(--pink-bar-border);
+            padding: 12px 18px;
+            box-shadow: 0 4px 16px rgba(157, 43, 132, 0.09);
+        }
+
+        .wrap-inner {
+            max-width: 1060px;
+            margin: auto;
+        }
+
+        .header-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1 1 260px;
+        }
+
+        .unit-tag {
+            background: var(--pink-main);
+            color: var(--text);
+            border: 1.5px solid var(--pink-deep);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-size: 17.5px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        header small {
+            display: block;
+            color: var(--subtext);
+            font-size: 12.5px;
+            font-weight: 400;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface-elevated);
+            border: 1.5px solid var(--pink-border);
+            border-radius: 10px;
+            padding: 3px 6px 3px 12px;
+            min-height: 38px;
+            box-shadow: 0 3px 8px rgba(157, 43, 132, 0.1);
+            gap: 7px;
+        }
+
+        .timer-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--pink-border);
+            flex-shrink: 0;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .timer-pill.running .timer-dot {
+            background: var(--blue-hover-border);
+            transform: scale(1.18);
+        }
+
+        #tm {
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--text);
+            letter-spacing: 0.03em;
+            padding-right: 4px;
+        }
+
+        .timer-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding-left: 7px;
+            border-left: 1px dashed var(--pink-border);
+        }
+
+        .timer-btn {
+            width: 30px;
+            height: 30px;
+            min-height: 30px;
+            padding: 0;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            background: var(--pink-soft);
+            color: var(--pink-deep);
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12.5px;
+            line-height: 1;
+        }
+
+        button {
+            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 8px 14px;
+            min-height: 38px;
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 3px 8px rgba(157, 43, 132, 0.12);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s, border-color 0.18s, color 0.18s;
+        }
+
+            button:active {
+                transform: translateY(-2px);
+            }
+
+        @media (hover: hover) {
+            button:hover {
+                transform: translateY(-5px);
+                background: var(--blue-hover-bg);
+                border-color: var(--blue-hover-border);
+                color: var(--blue-hover-text);
+                box-shadow: 0 10px 20px -4px var(--blue-hover-shadow), 0 4px 8px -2px rgba(29, 78, 216, 0.14);
+            }
+
+            .timer-btn:hover {
+                transform: translateY(-3px);
+                background: var(--blue-hover-bg);
+                border-color: var(--blue-hover-border);
+                color: var(--blue-hover-text);
+                box-shadow: 0 6px 12px var(--blue-hover-shadow);
+            }
+
+            button:active {
+                transform: translateY(-2px);
+            }
+        }
+
+        .btn-sys {
+            background: var(--surface-elevated);
+            border: 1.5px solid var(--pink-border);
+            color: var(--pink-deep);
+        }
+
+            .btn-sys.active-tool {
+                background: var(--pink-main);
+                color: var(--text);
+                border-color: var(--pink-deep);
+            }
+
+        .btn-danger {
+            background: var(--surface-elevated);
+            border: 1.5px solid var(--no);
+            color: var(--no);
+        }
+
+        .btn-danger-solid {
+            background: var(--no);
+            border: 1.5px solid transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(190, 18, 60, 0.25);
+        }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            min-height: 38px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .btn-icon svg {
+                width: 18px;
+                height: 18px;
+                fill: currentColor;
+                flex-shrink: 0;
+            }
+
+        body.dark-theme .btn-sys.active-dark {
+            background: var(--pink-main);
+            color: var(--text);
+            border-color: var(--pink-deep);
+        }
+
+        .btn-mini {
+            padding: 5px 10px;
+            min-height: 32px;
+            font-size: 13px;
+            border-radius: 7px;
+        }
+
+        .btn-pri {
+            background: var(--pink-btn);
+            border: 1.5px solid transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(192, 57, 162, 0.28);
+        }
+
+        .teacher-ribbon {
+            display: none;
+            background: var(--pink-soft);
+            border-bottom: 1.5px dashed var(--pink-border);
+            padding: 9px 18px;
+        }
+
+        body:not(.student) .teacher-ribbon {
+            display: block;
+        }
+
+        .teacher-ribbon-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13.5px;
+            color: var(--subtext);
+        }
+
+        .teacher-badge {
+            font-weight: 700;
+            color: var(--pink-deep);
+        }
+
+        #prog {
+            height: 5px;
+            background: var(--pink-tint);
+            border-bottom: 1px solid var(--border);
+        }
+
+        #bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #f1c0e8, #c039a2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-band {
+            background: var(--surface-elevated);
+            border-bottom: 1.5px solid var(--border);
+            padding: 14px 18px;
+        }
+
+        nav {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+            nav button {
+                background: var(--card);
+                border: 1.5px solid var(--border);
+                color: var(--text);
+                text-align: left;
+                padding: 11px 13px;
+                border-radius: 10px;
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+            }
+
+                nav button span {
+                    font-size: 13.5px;
+                    line-height: 1.35;
+                }
+
+                nav button small {
+                    font-size: 11px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                    color: var(--muted);
+                    font-weight: 700;
+                }
+
+        @media (hover: hover) {
+            nav button:hover small {
+                color: var(--blue-hover-text);
+            }
+        }
+
+        nav button.on {
+            background: var(--pink-main);
+            color: var(--text);
+            border-color: var(--pink-deep);
+            box-shadow: 0 6px 16px rgba(157, 43, 132, 0.22);
+        }
+
+            nav button.on small {
+                color: var(--pink-deep);
+            }
+
+        .sec {
+            display: none;
+            padding: 24px 18px 28px;
+        }
+
+            .sec.on {
+                display: block;
+            }
+
+        .sec-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px dashed var(--border);
+        }
+
+            .sec-title-row h2 {
+                margin: 0;
+                font-size: 22px;
+                font-weight: 700;
+                color: var(--text);
+            }
+
+        .badge-time {
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--pink-main);
+            color: var(--text);
+            border: 1.5px solid var(--pink-border);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+            border: 1.5px solid var(--border);
+            border-left: 6px solid var(--pink-deep);
+            box-shadow: 0 6px 18px rgba(157, 43, 132, 0.05);
+        }
+
+            .card h3 {
+                margin: 0 0 6px;
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--pink-deep);
+            }
+
+        .inst {
+            margin: 0 0 16px;
+            font-size: 14.5px;
+            color: var(--muted);
+        }
+
+        ol.items {
+            padding-left: 22px;
+            margin: 0;
+        }
+
+            ol.items li {
+                padding: 13px 14px;
+                margin: 10px 0;
+                border-radius: 10px;
+                background: var(--surface-elevated);
+                border: 1.5px solid var(--border);
+                overflow-wrap: break-word;
+                transition: background 0.18s ease, border-color 0.18s ease;
+            }
+
+                ol.items li.ok {
+                    border-color: var(--ok);
+                    background: var(--ok-bg);
+                }
+
+                ol.items li.bad {
+                    border-color: var(--no);
+                    background: var(--no-bg);
+                }
+
+        .dd-box {
+            position: relative;
+            display: inline-flex;
+            vertical-align: middle;
+            margin: 4px 6px;
+            z-index: 5;
+            max-width: 100%;
+        }
+
+            .dd-box.open {
+                z-index: 50;
+            }
+
+        .dd-trigger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 185px;
+            max-width: min(460px, calc(100vw - 56px));
+            min-height: 38px;
+            height: auto;
+            padding: 7px 12px;
+            border-radius: 8px;
+            background: var(--pink-soft);
+            color: var(--text);
+            border: 1.5px dashed var(--pink-deep);
+            box-shadow: 0 3px 8px rgba(157, 43, 132, 0.1);
+            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.4;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            text-align: left;
+        }
+
+            .dd-trigger.has-val {
+                border-style: solid;
+                background: var(--pink-main);
+                border-color: var(--pink-deep);
+                color: var(--text);
+            }
+
+        @media (hover: hover) {
+            .dd-trigger:hover {
+                transform: translateY(-5px);
+                background: var(--blue-hover-bg);
+                border-color: var(--blue-hover-border);
+                color: var(--blue-hover-text);
+                box-shadow: 0 10px 20px -4px var(--blue-hover-shadow);
+            }
+
+                .dd-trigger:hover .dd-caret {
+                    color: var(--blue-hover-border);
+                }
+        }
+
+        .dd-text {
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .dd-caret {
+            font-size: 11px;
+            color: var(--pink-deep);
+            flex-shrink: 0;
+            transition: transform 0.2s ease, color 0.18s ease;
+        }
+
+        .dd-box.open .dd-caret {
+            transform: rotate(180deg);
+        }
+
+        .dd-panel {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            min-width: max(100%, 240px);
+            width: max-content;
+            max-width: min(460px, calc(100vw - 36px));
+            max-height: 390px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            background: var(--card);
+            border: 1.5px dashed var(--pink-deep);
+            border-radius: 10px;
+            padding: 6px 8px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+            display: none;
+            flex-direction: column;
+            animation: panelPop 0.14s ease;
+        }
+
+        .dd-box.drop-up .dd-panel {
+            top: auto;
+            bottom: calc(100% + 6px);
+        }
+
+        .dd-box.open .dd-panel {
+            display: flex;
+        }
+
+        @keyframes panelPop {
+            from {
+                opacity: 0;
+                transform: translateY(-3px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dd-choice {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: auto;
+            height: auto;
+            padding: 9px 11px;
+            border-radius: 6px;
+            background: var(--card);
+            border: none;
+            border-bottom: 1px dashed var(--pink-border);
+            color: var(--text);
+            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 14.5px;
+            line-height: 1.45;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            text-align: left;
+            white-space: normal;
+            overflow-wrap: break-word;
+            box-shadow: none;
+            transition: background 0.12s, color 0.12s;
+        }
+
+            .dd-choice:last-child {
+                border-bottom: none;
+            }
+
+            .dd-choice:hover {
+                background: var(--blue-hover-bg);
+                color: var(--blue-hover-text);
+                transform: none;
+                box-shadow: none;
+            }
+
+            .dd-choice.active {
+                background: var(--pink-main);
+                color: var(--text);
+            }
+
+        li input[type="text"] {
+            width: min(12em, 100%);
+            min-height: 38px;
+            text-align: center;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            margin: 4px;
+            background: var(--card);
+            color: var(--text);
+            border: 1.5px solid var(--pink-border);
+        }
+
+            li input[type="text"]:focus,
+            textarea:focus {
+                outline: none;
+                border-color: var(--blue-hover-border);
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+            }
+
+        .bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 13px;
+            border-radius: 10px;
+            background: var(--pink-soft);
+            border: 1.5px dashed var(--pink-border);
+            margin-bottom: 14px;
+        }
+
+        .chip {
+            padding: 7px 14px;
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+            touch-action: manipulation;
+            background: var(--card);
+            color: var(--text);
+            border: 1.5px solid var(--pink-border);
+            box-shadow: 0 3px 8px rgba(157, 43, 132, 0.12);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s, border-color 0.18s, color 0.18s;
+        }
+
+        @media (hover: hover) {
+            .chip:hover {
+                transform: translateY(-5px);
+                background: var(--blue-hover-bg);
+                border-color: var(--blue-hover-border);
+                color: var(--blue-hover-text);
+                box-shadow: 0 10px 18px var(--blue-hover-shadow);
+            }
+        }
+
+        .chip.sel {
+            background: var(--pink-main);
+            border-color: var(--pink-deep);
+            color: var(--text);
+        }
+
+        .slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 9.5em;
+            min-height: 34px;
+            text-align: center;
+            padding: 4px 10px;
+            border: 1.5px dashed var(--pink-deep);
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            margin: 0 6px 4px 0;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s, border-color 0.18s, color 0.18s;
+        }
+
+        @media (hover: hover) {
+            .slot:hover {
+                transform: translateY(-4px);
+                background: var(--blue-hover-bg);
+                border-color: var(--blue-hover-border);
+                color: var(--blue-hover-text);
+                box-shadow: 0 8px 16px var(--blue-hover-shadow);
+            }
+        }
+
+        .slot.f {
+            border-style: solid;
+            background: var(--pink-main);
+            color: var(--text);
+        }
+
+        .q {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .chs label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            min-height: 42px;
+            margin: 6px 0;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            font-size: 15px;
+            touch-action: manipulation;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s, border-color 0.18s, color 0.18s;
+        }
+
+        @media (hover: hover) {
+            .chs label:hover {
+                transform: translateY(-4px);
+                border-color: var(--blue-hover-border);
+                background: var(--blue-hover-bg);
+                color: var(--blue-hover-text);
+                box-shadow: 0 8px 16px var(--blue-hover-shadow);
+            }
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 112px;
+            border-radius: 10px;
+            padding: 12px 14px;
+            resize: vertical;
+            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 15px;
+            background: var(--surface-elevated);
+            color: var(--text);
+            border: 1.5px solid var(--pink-border);
+        }
+
+        .ee {
+            font-size: 13.5px;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px dashed var(--pink-border);
+            color: var(--muted);
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sc {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--pink-deep);
+        }
+
+        .tn {
+            border: 1.5px dashed var(--pink-deep);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            background: var(--pink-soft);
+            font-size: 14.5px;
+        }
+
+            .tn summary {
+                cursor: pointer;
+                font-weight: 700;
+                color: var(--pink-deep);
+            }
+
+        body.student .tn,
+        body.student .tchr {
+            display: none;
+        }
+
+            body.student li.bad .tchr.show-wrong,
+            body.student .tchr.force-show {
+                display: block;
+            }
+
+        .foot-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .global-footer {
+            padding: 18px 18px 48px;
+        }
+
+        .global-footer-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1.5px dashed var(--pink-border);
+            background: var(--pink-soft);
+        }
+
+        .global-footer-info {
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(18, 12, 20, 0.52);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+            .modal-backdrop.open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        .modal-card {
+            width: min(440px, 100%);
+            background: var(--card);
+            color: var(--text);
+            border: 1.5px solid var(--pink-border);
+            border-left: 6px solid var(--no);
+            border-radius: 16px;
+            padding: 22px 24px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+            transform: translateY(14px) scale(0.97);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.open .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-title {
+            margin: 0 0 8px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .modal-desc {
+            margin: 0 0 20px;
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .toast-notice {
+            position: fixed;
+            right: 20px;
+            bottom: 22px;
+            z-index: 110;
+            padding: 11px 16px;
+            border-radius: 10px;
+            background: var(--pink-main);
+            color: var(--text);
+            border: 1.5px solid var(--pink-deep);
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+            .toast-notice.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        @media (prefers-reduced-motion: reduce) {
+            .modal-backdrop,
+            .modal-card,
+            .toast-notice {
+                transition: none;
+            }
+        }
+
+        @media (max-width: 980px) {
+            nav {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .card {
+                padding: 18px 16px;
+            }
+
+            .dd-box {
+                display: flex;
+                margin: 8px 0;
+            }
+
+            .dd-trigger {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .dd-panel {
+                left: 0;
+                right: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="student">
+    <header>
+        <div class="wrap-inner header-flex">
+            <div class="brand">
+                <span class="unit-tag">UNIT 8</span>
+                <div>
+                    <h1>Building Wonders: Great Monuments &amp; Architecture</h1>
+                    <small>Pathways 2 Reading &amp; Writing · Trang 142–152 (Thứ tự bé đến lớn)</small>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div id="timer-box" class="timer-pill">
+                    <span class="timer-dot" aria-hidden="true"></span>
+                    <span id="tm">00:00</span>
+                    <span class="timer-actions">
+                        <button id="t1" class="timer-btn" type="button" title="Bắt đầu / Tạm dừng" aria-label="Bắt đầu hoặc tạm dừng">▶</button>
+                        <button id="t2" class="timer-btn" type="button" title="Đặt lại thời gian" aria-label="Đặt lại thời gian">↻</button>
+                    </span>
+                </div>
+
+                <button id="dark-btn" class="btn-sys btn-icon" type="button" title="Chuyển sang nền đen" aria-label="Chuyển sang nền đen"></button>
+                <button id="mode" class="btn-pri" type="button">Teacher Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="teacher-ribbon">
+        <div class="wrap-inner teacher-ribbon-inner">
+            <div><span class="teacher-badge">TEACHER MODE:</span> Đang hiển thị ghi chú giảng dạy, giải thích và nút điền nhanh đáp án trên từng bài.</div>
+            <div class="btn-group">
+                <button id="zoom-btn" class="btn-sys btn-mini" type="button">Phóng to chữ: Tắt</button>
+                <button id="reveal-all-btn" class="btn-sys btn-mini" type="button">Hiện đáp án phần này</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="prog"><div id="bar"></div></div>
+
+    <div class="nav-band">
+        <div class="wrap-inner">
+            <nav id="nav"></nav>
+        </div>
+    </div>
+
+    <main id="main"></main>
+
+    <footer class="global-footer">
+        <div class="wrap-inner">
+            <div class="global-footer-box">
+                <div class="global-footer-info">
+                    Đáp án được trộn ngẫu nhiên và dữ liệu làm bài tự động lưu cho Unit 8 (Trang 142–152).
+                </div>
+                <button id="reset-all-btn" class="btn-danger" type="button">Reset tất cả</button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc">
+        <div class="modal-card">
+            <h2 id="reset-modal-title" class="modal-title">Làm mới toàn bộ Unit 8?</h2>
+            <p id="reset-modal-desc" class="modal-desc">
+                Thao tác này sẽ xóa sạch toàn bộ đáp án đã làm, trộn lại thứ tự lựa chọn và đưa thời gian về <strong>00:00</strong>.
+            </p>
+            <div class="modal-actions">
+                <button id="cancel-reset-btn" class="btn-sys" type="button">Hủy</button>
+                <button id="confirm-reset-btn" class="btn-danger-solid" type="button">Xóa toàn bộ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-notice" role="status" aria-live="polite"></div>
+
+    <script>
+            const STORAGE_KEY = "pathways2_unit8_p142_152_v21";
+            let memoryFallback = {};
+
+            const MOON_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"/></svg>`;
+            const SUN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2.5 12H5M19 12h2.5M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>`;
+
+            const GAUDI_PURPOSES = [
+              "-- Chọn mục đích --",
+              "to provide some biographical information about Gaudí",
+              "to explain Gaudí’s ideas about architecture",
+              "to describe what inspired the design of La Sagrada Família",
+              "to explain how other architects have continued Gaudí’s work",
+              "to show a link between Gaudí’s work and biomimetics"
+            ];
+
+            const NATURE_ITEMS = [
+              "-- Chọn từ --",
+              "trees",
+              "sea and land animals (turtles, tortoises, reptiles, birds)",
+              "algae",
+              "crystals, grains, and grasses",
+              "vines",
+              "spirals / snails"
+            ];
+
+            const SECTIONS = [
+              {
+                id: "p142",
+                step: "Phần 1 (Tr.142–143)",
+                title: "Explore the Theme: Great Monuments",
+                min: "15 phút",
+                cards: [
+                  {
+                    id: "c142_b",
+                    title: "B. Vocabulary – Từ vựng trọng tâm (religious, symbol, structure)",
+                    inst: "Chọn từ đúng tương ứng với từng định nghĩa.",
+                    type: "select",
+                    items: [
+                      { q: "1. ___ (adj) having or showing belief in a god or a group of gods", opts: ["-- Chọn từ --", "religious", "symbol", "structure"], ans: "religious", exp: "'Religious' = thuộc về tôn giáo, tín ngưỡng (như Göbekli Tepe)." },
+                      { q: "2. ___ (n) a shape, design, or object that represents something else", opts: ["-- Chọn từ --", "religious", "symbol", "structure"], ans: "symbol", exp: "'Symbol' = biểu tượng (như Taj Mahal tượng trưng cho tình yêu)." },
+                      { q: "3. ___ (n) something that has been built", opts: ["-- Chọn từ --", "religious", "symbol", "structure"], ans: "structure", exp: "'Structure' = công trình kiến trúc / vật được xây dựng." }
+                    ]
+                  },
+                  {
+                    id: "c142_a",
+                    title: "A. Exploring the Theme – Lý do xây dựng & Công trình muốn thăm",
+                    inst: "Trả lời: Vì sao con người xây dựng các công trình lớn / di tích và bạn muốn thăm công trình nào nhất?",
+                    type: "essay",
+                    placeholder: "1. Humans build monuments to honor leaders, express religious beliefs, or create symbols...\n2. I would most like to visit ...",
+                    sample: "1. Humans build monuments to honor leaders, mark historical events, express religious beliefs, or create lasting symbols. 2. I would most like to visit the Taj Mahal or Stonehenge because of their history and design."
+                  }
+                ],
+                note: "Trang 142–143: Khai thác các công trình lớn (pyramids, Taj Mahal, Mount Rushmore, Göbekli Tepe, Stonehenge, Sankore Mosque)."
+              },
+              {
+                id: "p144",
+                step: "Phần 2 (Tr.144)",
+                title: "Reading 1: Preparing to Read",
+                min: "15 phút",
+                cards: [
+                  {
+                    id: "c144_a",
+                    title: "A. Building Vocabulary – Từ vựng Reading 1 (Tr.145–148)",
+                    inst: "Chạm chọn từ trên thanh từ vựng rồi chạm vào ô trống để điền (chạm lại ô đã điền để xóa).",
+                    type: "chips",
+                    chips: ["sculpture", "committed to", "inspiration", "theme", "architect", "illustrate", "style"],
+                    items: [
+                      { q: "1. ___ is a form of art that is made by shaping stone, wood, clay, or other materials.", slot: "sculpture" },
+                      { q: "2. If you are ___ something, you give your time and energy to it.", slot: "committed to" },
+                      { q: "3. If you get ___ from something, it gives you new and creative ideas.", slot: "inspiration" },
+                      { q: "4. A(n) ___ is an important idea or subject found throughout a work of art or literature.", slot: "theme" },
+                      { q: "5. A(n) ___ is a person who plans and designs buildings.", slot: "architect" },
+                      { q: "6. To ___ an idea means to explain or give examples of it.", slot: "illustrate" },
+                      { q: "7. The ___ of a building refers to its form or design, and is usually characteristic of a particular period or region.", slot: "style" }
+                    ]
+                  },
+                  {
+                    id: "c144_bc",
+                    title: "B & C. Using Vocabulary & Brainstorming – Thiên nhiên trong kiến trúc",
+                    inst: "Ghi ý tưởng kiến trúc lấy cảm hứng từ 4 nhóm: The sky, Animals, Water, Plants.",
+                    type: "essay",
+                    placeholder: "- The sky: ...\n- Animals: ...\n- Water: ...\n- Plants: ...",
+                    sample: "- The sky: glass roof reflecting clouds/stars. - Animals: bird-wing curves or snail spirals. - Water: flowing wave-like walls. - Plants: tree-trunk pillars and leaf patterns."
+                  }
+                ],
+                note: "Trang 144: Ôn từ vựng khóa của bài đọc La Sagrada Família và động não theo chủ đề thiên nhiên."
+              },
+              {
+                id: "p149",
+                step: "Phần 3 (Tr.149)",
+                title: "Understanding the Reading",
+                min: "20 phút",
+                cards: [
+                  {
+                    id: "c149_a",
+                    title: "A. Understanding Main Ideas – Mục đích từng đoạn (Paragraphs B–F)",
+                    inst: "Chọn mục đích đúng cho mỗi đoạn trong bài đọc về La Sagrada Família.",
+                    type: "select",
+                    items: [
+                      { q: "1. Paragraph B → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[1], exp: "Đoạn B giới thiệu tiểu sử Gaudí: sinh năm 1852, học kiến trúc ở Barcelona, dồn tâm huyết cho công trình." },
+                      { q: "2. Paragraph C → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[2], exp: "Đoạn C trình bày quan điểm kiến trúc của Gaudí: thiên nhiên và các đường cong." },
+                      { q: "3. Paragraph D → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[3], exp: "Đoạn D mô tả cảm hứng từ thiên nhiên bên trong và bên ngoài nhà thờ." },
+                      { q: "4. Paragraph E → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[4], exp: "Đoạn E nói về mô hình 3D và cách các kiến trúc sư kế nhiệm tiếp tục xây dựng." },
+                      { q: "5. Paragraph F → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[5], exp: "Đoạn F liên kết thiết kế lấy cảm hứng từ tự nhiên của Gaudí với ngành biomimetics." }
+                    ]
+                  },
+                  {
+                    id: "c149_b",
+                    title: "B. Understanding Details – Thiết kế lấy cảm hứng từ thiên nhiên (Tr.145–148)",
+                    inst: "Chọn hình ảnh / vật thể trong tự nhiên tương ứng với từng chi tiết kiến trúc.",
+                    type: "select",
+                    items: [
+                      { q: "1. Pillars (cột trụ) → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[1], exp: "Các cột trụ bên trong nhà thờ vươn lên như thân cây tạo thành 'khu rừng'." },
+                      { q: "2. Sculptures and carvings (điêu khắc và chạm khắc) → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[2], exp: "Bên ngoài có tượng điêu khắc rùa biển, rùa cạn, bò sát và chim." },
+                      { q: "3. Natural Windows (cửa sổ) → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[3], exp: "Hình dáng cửa sổ gợi liên tưởng đến tảo biển (algae)." },
+                      { q: "4. Tower Tops & Wall Decorations (đỉnh tháp & trang trí tường) → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[4], exp: "Đỉnh tháp mô phỏng tinh thể (pyrite), hạt và cỏ; tường có đường nét dây leo (vines)." }
+                    ]
+                  },
+                  {
+                    id: "c149_c",
+                    title: "C. Critical Thinking – Diễn giải câu trích dẫn",
+                    inst: "Chọn câu trả lời diễn giải đúng câu nói của Gaudí: 'My client is not in a hurry.'",
+                    type: "mcq",
+                    items: [
+                      {
+                        q: "Who was Gaudí referring to when he said, 'My client is not in a hurry'?",
+                        opts: [
+                          "God (Thượng đế) – công trình tôn giáo không bị gấp gáp về thời gian hoàn thiện.",
+                          "The mayor of Barcelona."
+                        ],
+                        ans: 0,
+                        exp: "Gaudí coi công trình phục vụ tôn giáo / Thượng đế nên không vội vã hoàn thành."
+                      }
+                    ]
+                  },
+                  {
+                    id: "c149_d",
+                    title: "D. Reflecting – Hoàn thành nhận xét của bạn về thiết kế của Gaudí",
+                    inst: "Viết tiếp: 'I like / don’t like the design of La Sagrada Família because ...'",
+                    type: "essay",
+                    placeholder: "I like the design of La Sagrada Família because ...",
+                    sample: "I like the design of La Sagrada Família because combining nature with architecture makes the space feel alive and unique."
+                  }
+                ],
+                note: "Trang 149: Kết nối ý chính từng đoạn (B–F), chi tiết tự nhiên (Tr.145–148) và phân tích trích dẫn."
+              },
+              {
+                id: "p150",
+                step: "Phần 4 (Tr.150)",
+                title: "Developing Reading Skills",
+                min: "15 phút",
+                cards: [
+                  {
+                    id: "c150_a",
+                    title: "A. Matching – Xác định loại thông tin cần tìm khi quét bài (Scanning)",
+                    inst: "Chọn đúng loại thông tin (height, year, distance, place) cho từng câu hỏi.",
+                    type: "select",
+                    items: [
+                      { q: "1. How far is Rapa Nui from Chile? → ___", opts: ["-- Chọn loại thông tin --", "distance", "year", "place", "height"], ans: "distance", exp: "'How far' hỏi về khoảng cách (distance)." },
+                      { q: "2. When did people probably first come to Rapa Nui? → ___", opts: ["-- Chọn loại thông tin --", "distance", "year", "place", "height"], ans: "year", exp: "'When ... first come' tìm mốc thời gian / năm (year)." },
+                      { q: "3. Where did these people come from? → ___", opts: ["-- Chọn loại thông tin --", "distance", "year", "place", "height"], ans: "place", exp: "'Where' hỏi về địa điểm / nơi chốn (place)." },
+                      { q: "4. How tall are the statues? → ___", opts: ["-- Chọn loại thông tin --", "distance", "year", "place", "height"], ans: "height", exp: "'How tall' hỏi về chiều cao (height)." }
+                    ]
+                  },
+                  {
+                    id: "c150_b",
+                    title: "B. Scanning – Quét thông tin đoạn văn về Rapa Nui (Easter Island)",
+                    inst: "Điền đáp án tìm được từ đoạn văn về Rapa Nui.",
+                    type: "fill",
+                    items: [
+                      { q: "1. Distance west of Chile: ___ miles (3,700 kilometers)", ans: ["2,300", "2300"], exp: "Rapa Nui cách Chile 2,300 dặm (3,700 km) về phía tây." },
+                      { q: "2. Approximate year/time sailors sailed to Rapa Nui: around A.D. ___", ans: ["800"], exp: "Các chuyên gia ước đoán khoảng năm 800 SCN (A.D. 800)." },
+                      { q: "3. Place where the sailors came from: the ___ islands", ans: ["polynesian"], exp: "Họ đến từ các đảo Polynesia (Polynesian islands)." },
+                      { q: "4. Approximate height of the moai statues: about ___ feet (4 meters)", ans: ["13"], exp: "Các bức tượng moai cao khoảng 13 feet (4 mét)." }
+                    ]
+                  },
+                  {
+                    id: "c150_c",
+                    title: "C. Identifying Relevant Information – Tìm thông tin về La Sagrada Família",
+                    inst: "Chọn đáp án đúng dựa trên bài đọc (Tr.145–148).",
+                    type: "mcq",
+                    items: [
+                      { q: "1. When did Gaudí die?", opts: ["In 1926", "In 1883", "In 1852"], ans: 0, exp: "Gaudí qua đời năm 1926." },
+                      { q: "2. Who has worked on La Sagrada Família in recent years?", opts: ["Gaudí’s successors, such as architect Mark Burry", "Only Antoni Gaudí himself"], ans: 0, exp: "Những người kế nhiệm như kiến trúc sư Mark Burry đã tiếp tục công trình." },
+                      { q: "3. When is work on La Sagrada Família expected to be finished?", opts: ["In 2026", "In 1939", "In 1910"], ans: 0, exp: "Công trình dự kiến hoàn thành vào năm 2026 (100 năm sau khi Gaudí mất)." }
+                    ]
+                  }
+                ],
+                note: "Trang 150: Luyện kỹ năng scanning tìm số liệu, năm, địa danh và tên riêng."
+              },
+              {
+                id: "p151",
+                step: "Phần 5 (Tr.151)",
+                title: "Before Viewing: Florence",
+                min: "15 phút",
+                cards: [
+                  {
+                    id: "c151_a",
+                    title: "A. Learning About the Topic – Đọc đoạn thông tin về Florence",
+                    inst: "Chọn câu trả lời đúng dựa trên đoạn văn giới thiệu về Florence và cầu Ponte Vecchio.",
+                    type: "mcq",
+                    items: [
+                      { q: "1. What can tourists do on the Ponte Vecchio?", opts: ["Shop for jewelry and souvenirs on the bridge.", "Visit Botticelli’s The Birth of Venus inside the bridge.", "Cross the bridge built in 1883."], ans: 0, exp: "Dọc cầu Ponte Vecchio có các cửa hàng bán trang sức (jewelry) và quà lưu niệm (souvenirs)." },
+                      { q: "2. Why do you think the historic center of Florence has been called an “open-air museum”?", opts: ["Because its architecture, streets, and gardens showcase art and history outdoors.", "Because there are no buildings in the city center."], ans: 0, exp: "Khu trung tâm lịch sử có nhiều công trình kiến trúc, đường phố và khu vườn đẹp như một bảo tàng ngoài trời." }
+                    ]
+                  },
+                  {
+                    id: "c151_b",
+                    title: "B. Vocabulary in Context – Từ vựng trong ngữ cảnh",
+                    inst: "Chọn từ đúng (semicircle, irregular, bricks, cement) tương ứng với từng định nghĩa.",
+                    type: "select",
+                    items: [
+                      { q: "1. ___ (adj) not even or balanced in shape or arrangement", opts: ["-- Chọn từ --", "irregular", "semicircle", "bricks", "cement"], ans: "irregular", exp: "'Irregular' = không đều, không cân đối về hình dạng hoặc cách sắp xếp." },
+                      { q: "2. ___ (n) a small, rectangular block made of clay, used in building", opts: ["-- Chọn từ --", "irregular", "semicircle", "bricks", "cement"], ans: "bricks", exp: "'Bricks' = gạch đất nung hình chữ nhật dùng trong xây dựng." },
+                      { q: "3. ___ (n) half of a circle", opts: ["-- Chọn từ --", "irregular", "semicircle", "bricks", "cement"], ans: "semicircle", exp: "'Semicircle' = hình bán nguyệt / nửa hình tròn." },
+                      { q: "4. ___ (n) a powdery substance that hardens when it is mixed with water", opts: ["-- Chọn từ --", "irregular", "semicircle", "bricks", "cement"], ans: "cement", exp: "'Cement' = xi măng, chất dạng bột cứng lại khi trộn với nước." }
+                    ]
+                  }
+                ],
+                note: "Trang 151: Làm rõ nghĩa các từ vựng trước khi xem video về kiến trúc Florence."
+              },
+              {
+                id: "p152",
+                step: "Phần 6 (Tr.152)",
+                title: "Video: A Daring Design",
+                min: "20 phút",
+                cards: [
+                  {
+                    id: "c152_a",
+                    title: "A. Understanding Main Ideas – Đặc điểm nổi bật của mái vòm Brunelleschi",
+                    inst: "Chọn câu trả lời đúng về mái vòm Brunelleschi.",
+                    type: "mcq",
+                    items: [
+                      { q: "1. Which statement about how Brunelleschi’s dome was built is TRUE?", opts: ["No one knows with complete certainty exactly how it was built.", "Its base is a semicircle.", "It was constructed in just a few months."], ans: 0, exp: "Không ai biết chính xác tuyệt đối mọi chi tiết kỹ thuật xây dựng mái vòm." },
+                      { q: "2. What engineering feature allowed the dome to rise without central ground support?", opts: ["It has a base that is a semicircle.", "It was built without a central support system.", "It is made entirely of glass and iron."], ans: 1, exp: "Mái vòm được xây mà không cần hệ thống chống đỡ trung tâm từ nền đất." },
+                      { q: "3. Which global record applies to Brunelleschi’s dome?", opts: ["It has no true center.", "It is the largest brick dome in the world."], ans: 1, exp: "Đây là mái vòm xây bằng gạch lớn nhất thế giới." }
+                    ]
+                  },
+                  {
+                    id: "c152_b",
+                    title: "B. Understanding Details – Điền thông tin còn thiếu vào sơ đồ kỹ thuật",
+                    inst: "Điền từ thích hợp (1–6) cho cấu trúc mái vòm, cần cẩu và cách xếp gạch.",
+                    type: "fill",
+                    items: [
+                      { q: "1. The dome has an ___ shell (lớp vỏ bên trong).", ans: ["inner"], exp: "Cấu trúc hai lớp gồm lớp vỏ trong (inner shell) và lớp vỏ ngoài (outer shell)." },
+                      { q: "2. ... and an ___ shell (lớp vỏ bên ngoài).", ans: ["outer"], exp: "Hai lớp vỏ giúp phân tán lực và giảm trọng lượng." },
+                      { q: "3. Rings made of stone and ___ keep the dome from expanding outwards.", ans: ["wood", "iron", "timber"], exp: "Các vòng đai gia cố giữ mái vòm không bị phình ra phía ngoài." },
+                      { q: "4. This machine was used to ___ heavy materials.", ans: ["lift", "raise", "hoist"], exp: "Cần cẩu nâng vật liệu nặng lên cao." },
+                      { q: "5. Brunelleschi placed the bricks in a herringbone pattern, with ___ bricks to hold the others in place.", ans: ["vertical", "locking"], exp: "Các viên gạch giữ/khóa mạch giúp cố định khối gạch xung quanh." },
+                      { q: "6. He likely used ___ to guide the placement of the bricks.", ans: ["ropes", "cords", "lines", "string"], exp: "Dùng dây căng/mốc định hướng để giữ độ cong chuẩn xác." }
+                    ]
+                  },
+                  {
+                    id: "c152_ab",
+                    title: "A & B. After Viewing – Tư duy phản biện & So sánh hai công trình",
+                    inst: "Viết câu trả lời: việc không qua đào tạo kiến trúc chính quy có thể giúp Brunelleschi ra sao, và so sánh La Sagrada Família với mái vòm Brunelleschi.",
+                    type: "essay",
+                    placeholder: "A. Without formal architectural training, Brunelleschi could think outside traditional rules...\nB. Brunelleschi’s dome is in Florence, Italy, while La Sagrada Família is in Barcelona, Spain...",
+                    sample: "A. Not having traditional architectural training let Brunelleschi invent bold new methods like building without central scaffolding. B. Brunelleschi’s dome is in Florence, Italy, and is older than La Sagrada Família in Barcelona, Spain; both are religious/architectural landmarks, though La Sagrada Família has taken over a century to build."
+                  }
+                ],
+                note: "Trang 152: Đối chiếu chi tiết kỹ thuật xây dựng mái vòm và so sánh hai công trình kiến trúc."
+              }
+            ];
+
+            const navEl = document.getElementById("nav");
+            const mainEl = document.getElementById("main");
+            const barEl = document.getElementById("bar");
+            const tmEl = document.getElementById("tm");
+            const timerBoxEl = document.getElementById("timer-box");
+            const darkBtn = document.getElementById("dark-btn");
+            const zoomBtn = document.getElementById("zoom-btn");
+            const revealAllBtn = document.getElementById("reveal-all-btn");
+            const resetAllBtn = document.getElementById("reset-all-btn");
+            const resetModal = document.getElementById("reset-modal");
+            const cancelResetBtn = document.getElementById("cancel-reset-btn");
+            const confirmResetBtn = document.getElementById("confirm-reset-btn");
+            const toastEl = document.getElementById("toast");
+
+            let activeSec = SECTIONS[0].id;
+            let selectedChip = null;
+            let seconds = 0;
+            let timerId = null;
+            let isDarkTheme = false;
+            let isProjectorZoom = false;
+            let toastTimer = null;
+
+            function shuffleArray(arr) {
+              const copy = arr.slice();
+              for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+              }
+              return copy;
+            }
+
+            function buildShuffledOrders() {
+              const orders = {};
+              SECTIONS.forEach(sec => {
+                sec.cards.forEach(card => {
+                  if (card.type === "chips") {
+                    orders[card.id] = { chips: shuffleArray(card.chips) };
+                  } else if (card.type === "select") {
+                    orders[card.id] = {
+                      selectOpts: card.items.map(it => shuffleArray(it.opts.slice(1)))
+                    };
+                  } else if (card.type === "mcq") {
+                    orders[card.id] = {
+                      mcqOpts: card.items.map(it =>
+                        shuffleArray(it.opts.map((text, idx) => ({ text, isAns: idx === it.ans })))
+                      )
+                    };
+                  }
+                });
+              });
+              return orders;
+            }
+
+            let shuffleOrders = {};
+
+            function showToast(msg) {
+              toastEl.textContent = msg;
+              toastEl.classList.add("show");
+              if (toastTimer) clearTimeout(toastTimer);
+              toastTimer = setTimeout(() => {
+                toastEl.classList.remove("show");
+              }, 2400);
+            }
+
+            function openResetModal() {
+              resetModal.classList.add("open");
+              cancelResetBtn.focus();
+            }
+
+            function closeResetModal() {
+              resetModal.classList.remove("open");
+            }
+
+            function normalizeText(str) {
+              return str.trim().toLowerCase().replace(/\s+/g, " ").replace(/[.,!?;:]+$/g, "");
+            }
+
+            function applyDarkTheme(enabled) {
+              isDarkTheme = Boolean(enabled);
+              document.body.classList.toggle("dark-theme", isDarkTheme);
+              darkBtn.classList.toggle("active-dark", isDarkTheme);
+              darkBtn.innerHTML = isDarkTheme ? SUN_ICON : MOON_ICON;
+              const label = isDarkTheme ? "Chuyển sang nền trắng" : "Chuyển sang nền đen";
+              darkBtn.setAttribute("title", label);
+              darkBtn.setAttribute("aria-label", label);
+            }
+
+            function applyProjectorZoom(enabled) {
+              isProjectorZoom = Boolean(enabled);
+              document.body.classList.toggle("projector-zoom", isProjectorZoom);
+              zoomBtn.classList.toggle("active-tool", isProjectorZoom);
+              zoomBtn.textContent = isProjectorZoom ? "Phóng to chữ: Bật" : "Phóng to chữ: Tắt";
+            }
+
+            function clearCardAnswers(cEl) {
+              const ol = cEl.querySelector("ol.items");
+              if (!ol) return;
+
+              ol.querySelectorAll(":scope > li").forEach(li => {
+                li.classList.remove("ok", "bad");
+                const expEl = li.querySelector(".ee.tchr");
+                if (expEl) expEl.classList.remove("show-wrong");
+
+                const box = li.querySelector(".dd-box");
+                if (box) {
+                  box.dataset.val = "";
+                  box.classList.remove("open", "drop-up");
+                  const trigger = box.querySelector(".dd-trigger");
+                  trigger.classList.remove("has-val");
+                  trigger.querySelector(".dd-text").textContent = box.dataset.placeholder || "-- Chọn từ --";
+                  box.querySelectorAll(".dd-choice").forEach(c => c.classList.remove("active"));
+                }
+
+                const inp = li.querySelector("input[type='text']");
+                if (inp) inp.value = "";
+
+                li.querySelectorAll("input[type='radio']").forEach(r => { r.checked = false; });
+
+                const slot = li.querySelector(".slot");
+                if (slot) {
+                  slot.dataset.val = "";
+                  slot.textContent = "Chạm để điền";
+                  slot.classList.remove("f");
+                }
+              });
+
+              const sc = cEl.querySelector(".sc");
+              if (sc) sc.textContent = "";
+            }
+
+            function revealCardAnswers(cEl) {
+              const ol = cEl.querySelector("ol.items");
+              if (!ol) return;
+
+              ol.querySelectorAll(":scope > li").forEach(li => {
+                li.classList.remove("bad");
+                li.classList.add("ok");
+
+                const box = li.querySelector(".dd-box");
+                if (box && box.dataset.ans) {
+                  box.dataset.val = box.dataset.ans;
+                  const trigger = box.querySelector(".dd-trigger");
+                  trigger.classList.add("has-val");
+                  trigger.querySelector(".dd-text").textContent = box.dataset.ans;
+                  box.querySelectorAll(".dd-choice").forEach(c => {
+                    c.classList.toggle("active", c.textContent === box.dataset.ans);
+                  });
+                }
+
+                const inp = li.querySelector("input[type='text']");
+                if (inp && inp.dataset.rawAns) {
+                  inp.value = inp.dataset.rawAns;
+                }
+
+                const rightRadio = li.querySelector("input[type='radio'][value='1']");
+                if (rightRadio) {
+                  rightRadio.checked = true;
+                }
+
+                const slot = li.querySelector(".slot");
+                if (slot && slot.dataset.ans) {
+                  slot.dataset.val = slot.dataset.ans;
+                  slot.textContent = slot.dataset.ans;
+                  slot.classList.add("f");
+                }
+              });
+
+              const sc = cEl.querySelector(".sc");
+              if (sc) {
+                const total = ol.querySelectorAll(":scope > li").length;
+                sc.textContent = `Đã hiện đáp án (${total}/${total} câu)`;
+              }
+              saveState();
+            }
+
+            function loadState() {
+              try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+              } catch {}
+              return memoryFallback;
+            }
+
+            function saveState() {
+              const state = { activeSec, seconds, isDarkTheme, isProjectorZoom, shuffleOrders, cards: {} };
+              document.querySelectorAll(".card[data-card-id]").forEach(cardEl => {
+                const cid = cardEl.dataset.cardId;
+                const cState = {};
+
+                const selVals = [...cardEl.querySelectorAll(".dd-box")].map(b => b.dataset.val || "");
+                if (selVals.length) cState.select = selVals;
+
+                const inpVals = [...cardEl.querySelectorAll("input[type='text']")].map(i => i.value);
+                if (inpVals.length) cState.fill = inpVals;
+
+                const mcqGroups = [...cardEl.querySelectorAll(".chs")].map(chs => {
+                  const checked = chs.querySelector("input[type='radio']:checked");
+                  return checked ? checked.value : null;
+                });
+                if (mcqGroups.length) cState.mcq = mcqGroups;
+
+                const slotVals = [...cardEl.querySelectorAll(".slot")].map(s => s.dataset.val || "");
+                if (slotVals.length) cState.slots = slotVals;
+
+                const ta = cardEl.querySelector("textarea");
+                if (ta) cState.essay = ta.value;
+
+                state.cards[cid] = cState;
+              });
+              memoryFallback = state;
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              } catch {}
+            }
+
+            function formatTime(sec) {
+              const m = String(Math.floor(sec / 60)).padStart(2, "0");
+              const s = String(sec % 60).padStart(2, "0");
+              return `${m}:${s}`;
+            }
+
+            const saved = loadState();
+            if (saved.activeSec && SECTIONS.some(s => s.id === saved.activeSec)) activeSec = saved.activeSec;
+            if (typeof saved.seconds === "number") {
+              seconds = saved.seconds;
+              tmEl.textContent = formatTime(seconds);
+            }
+            shuffleOrders = (saved.shuffleOrders && Object.keys(saved.shuffleOrders).length)
+              ? saved.shuffleOrders
+              : buildShuffledOrders();
+            applyDarkTheme(Boolean(saved.isDarkTheme));
+            applyProjectorZoom(Boolean(saved.isProjectorZoom));
+
+            darkBtn.addEventListener("click", () => {
+              applyDarkTheme(!isDarkTheme);
+              saveState();
+            });
+
+            zoomBtn.addEventListener("click", () => {
+              applyProjectorZoom(!isProjectorZoom);
+              saveState();
+            });
+
+            revealAllBtn.addEventListener("click", () => {
+              const secEl = document.getElementById("sec-" + activeSec);
+              if (!secEl) return;
+              secEl.querySelectorAll(".card").forEach(cardEl => revealCardAnswers(cardEl));
+              showToast("Đã hiện đáp án cho phần đang mở.");
+            });
+
+            resetAllBtn.addEventListener("click", openResetModal);
+            cancelResetBtn.addEventListener("click", closeResetModal);
+
+            resetModal.addEventListener("click", (e) => {
+              if (e.target === resetModal) closeResetModal();
+            });
+
+            document.addEventListener("keydown", (e) => {
+              if (e.key === "Escape" && resetModal.classList.contains("open")) {
+                closeResetModal();
+              }
+            });
+
+            confirmResetBtn.addEventListener("click", () => {
+              closeResetModal();
+
+              if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+                timerBoxEl.classList.remove("running");
+                document.getElementById("t1").textContent = "▶";
+              }
+
+              seconds = 0;
+              tmEl.textContent = "00:00";
+              selectedChip = null;
+              activeSec = SECTIONS[0].id;
+              shuffleOrders = buildShuffledOrders();
+              memoryFallback = {};
+              try {
+                localStorage.removeItem(STORAGE_KEY);
+              } catch {}
+
+              render();
+              saveState();
+              updateView();
+              showToast("Đã làm mới và trộn lại đáp án toàn bộ Unit 8.");
+            });
+
+            document.addEventListener("click", (e) => {
+              if (!e.target.closest(".dd-box")) {
+                document.querySelectorAll(".dd-box.open").forEach(b => {
+                  b.classList.remove("open", "drop-up");
+                });
+              }
+            });
+
+            document.getElementById("t1").addEventListener("click", (e) => {
+              if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+                timerBoxEl.classList.remove("running");
+                e.target.textContent = "▶";
+              } else {
+                timerId = setInterval(() => {
+                  seconds++;
+                  tmEl.textContent = formatTime(seconds);
+                  saveState();
+                }, 1000);
+                timerBoxEl.classList.add("running");
+                e.target.textContent = "❚❚";
+              }
+            });
+
+            document.getElementById("t2").addEventListener("click", () => {
+              seconds = 0;
+              tmEl.textContent = "00:00";
+              saveState();
+            });
+
+            const modeBtn = document.getElementById("mode");
+            modeBtn.addEventListener("click", () => {
+              const isStudent = document.body.classList.toggle("student");
+              modeBtn.textContent = isStudent ? "Teacher Mode" : "Student Mode";
+              if (isStudent) {
+                applyProjectorZoom(false);
+                document.querySelectorAll(".card[data-card-id]").forEach(cardEl => {
+                  clearCardAnswers(cardEl);
+                });
+                saveState();
+                showToast("Đã quay về Student Mode và ẩn đáp án.");
+              }
+            });
+
+            function createDashedDropmenu(placeholderText, shuffledChoices, ans, initialVal) {
+              const box = document.createElement("span");
+              box.className = "dd-box";
+              box.dataset.ans = ans;
+              box.dataset.val = initialVal || "";
+              box.dataset.placeholder = placeholderText;
+
+              const trigger = document.createElement("button");
+              trigger.type = "button";
+              trigger.className = "dd-trigger" + (initialVal ? " has-val" : "");
+              trigger.innerHTML = `<span class="dd-text">${initialVal || placeholderText}</span><span class="dd-caret">▾</span>`;
+
+              const panel = document.createElement("div");
+              panel.className = "dd-panel";
+
+              shuffledChoices.forEach((opt) => {
+                const choice = document.createElement("button");
+                choice.type = "button";
+                choice.className = "dd-choice" + (opt === initialVal ? " active" : "");
+                choice.textContent = opt;
+
+                choice.addEventListener("click", (ev) => {
+                  ev.preventDefault();
+                  ev.stopPropagation();
+                  panel.querySelectorAll(".dd-choice").forEach(c => c.classList.remove("active"));
+                  choice.classList.add("active");
+                  box.dataset.val = opt;
+                  trigger.querySelector(".dd-text").textContent = opt;
+                  trigger.classList.add("has-val");
+                  box.classList.remove("open", "drop-up");
+                  saveState();
+                });
+
+                panel.appendChild(choice);
+              });
+
+              trigger.addEventListener("click", (ev) => {
+                ev.preventDefault();
+                ev.stopPropagation();
+                const willOpen = !box.classList.contains("open");
+                document.querySelectorAll(".dd-box.open").forEach(b => {
+                  b.classList.remove("open", "drop-up");
+                });
+                if (willOpen) {
+                  const rect = trigger.getBoundingClientRect();
+                  const spaceBelow = window.innerHeight - rect.bottom;
+                  if (spaceBelow < 400 && rect.top > 320) {
+                    box.classList.add("drop-up");
+                  }
+                  box.classList.add("open");
+                }
+              });
+
+              box.append(trigger, panel);
+              return box;
+            }
+
+            function render() {
+              const currentSaved = loadState().cards || {};
+              navEl.innerHTML = "";
+              mainEl.innerHTML = "";
+
+              SECTIONS.forEach((sec, idx) => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.innerHTML = `<small>${sec.step}</small><span>${sec.title}</span>`;
+                if (sec.id === activeSec) b.classList.add("on");
+                b.addEventListener("click", () => {
+                  activeSec = sec.id;
+                  saveState();
+                  updateView();
+                });
+                navEl.appendChild(b);
+
+                const sEl = document.createElement("section");
+                sEl.className = "sec" + (sec.id === activeSec ? " on" : "");
+                sEl.id = "sec-" + sec.id;
+
+                const wrap = document.createElement("div");
+                wrap.className = "wrap-inner";
+                wrap.innerHTML = `
+                  <div class="sec-title-row">
+                    <h2>${sec.step}: ${sec.title}</h2>
+                    <span class="badge-time">⏱ ${sec.min}</span>
+                  </div>
+                `;
+
+                sec.cards.forEach((card) => {
+                  const cSaved = currentSaved[card.id] || {};
+                  const cOrder = shuffleOrders[card.id] || {};
+                  const cEl = document.createElement("div");
+                  cEl.className = "card";
+                  cEl.dataset.cardId = card.id;
+                  cEl.innerHTML = `<h3>${card.title}</h3><p class="inst">${card.inst}</p>`;
+
+                  if (card.type === "chips") {
+                    const chipWrap = document.createElement("div");
+                    chipWrap.className = "bank";
+                    const chipList = cOrder.chips || card.chips;
+                    chipList.forEach((ch) => {
+                      const sp = document.createElement("span");
+                      sp.className = "chip";
+                      sp.textContent = ch;
+                      sp.addEventListener("click", () => {
+                        if (selectedChip === ch) {
+                          sp.classList.remove("sel");
+                          selectedChip = null;
+                        } else {
+                          chipWrap.querySelectorAll(".chip").forEach(x => x.classList.remove("sel"));
+                          sp.classList.add("sel");
+                          selectedChip = ch;
+                        }
+                      });
+                      chipWrap.appendChild(sp);
+                    });
+                    cEl.appendChild(chipWrap);
+                  }
+
+                  if (card.type === "essay") {
+                    const ta = document.createElement("textarea");
+                    ta.placeholder = card.placeholder || "";
+                    ta.value = cSaved.essay || "";
+                    ta.addEventListener("input", saveState);
+                    cEl.appendChild(ta);
+
+                    let smp = null;
+                    if (card.sample) {
+                      smp = document.createElement("div");
+                      smp.className = "ee tchr";
+                      smp.textContent = "💡 Gợi ý mẫu: " + card.sample;
+                      cEl.appendChild(smp);
+                    }
+
+                    const row = document.createElement("div");
+                    row.className = "row";
+                    const btnGroup = document.createElement("div");
+                    btnGroup.className = "btn-group";
+
+                    if (smp) {
+                      const btnHint = document.createElement("button");
+                      btnHint.type = "button";
+                      btnHint.className = "btn-sys btn-mini";
+                      btnHint.textContent = "Xem gợi ý";
+                      btnHint.addEventListener("click", () => {
+                        const shown = smp.classList.toggle("force-show");
+                        btnHint.textContent = shown ? "Ẩn gợi ý" : "Xem gợi ý";
+                      });
+                      btnGroup.appendChild(btnHint);
+                    }
+
+                    const btnResetCard = document.createElement("button");
+                    btnResetCard.type = "button";
+                    btnResetCard.className = "btn-sys btn-mini";
+                    btnResetCard.textContent = "Làm lại";
+                    btnResetCard.addEventListener("click", () => {
+                      ta.value = "";
+                      saveState();
+                    });
+                    btnGroup.appendChild(btnResetCard);
+
+                    row.appendChild(btnGroup);
+                    cEl.appendChild(row);
+                  } else {
+                    const ol = document.createElement("ol");
+                    ol.className = "items";
+
+                    card.items.forEach((it, itemIdx) => {
+                      const li = document.createElement("li");
+
+                      if (card.type === "select") {
+                        const parts = it.q.split("___");
+                        const initVal = (cSaved.select && cSaved.select[itemIdx]) || "";
+                        const placeholderText = it.opts[0] || "-- Chọn từ --";
+                        const shuffledChoices = (cOrder.selectOpts && cOrder.selectOpts[itemIdx]) || it.opts.slice(1);
+                        const box = createDashedDropmenu(placeholderText, shuffledChoices, it.ans, initVal);
+                        li.append(parts[0] || "", box, parts[1] || "");
+                      } else if (card.type === "fill") {
+                        const parts = it.q.split("___");
+                        const inp = document.createElement("input");
+                        inp.type = "text";
+                        inp.placeholder = "...";
+                        inp.value = (cSaved.fill && cSaved.fill[itemIdx]) || "";
+                        inp.dataset.rawAns = it.ans[0] || "";
+                        inp.dataset.ans = JSON.stringify(it.ans.map(a => normalizeText(a)));
+                        inp.addEventListener("input", saveState);
+                        li.append(parts[0] || "", inp, parts[1] || "");
+                      } else if (card.type === "mcq") {
+                        const qDiv = document.createElement("div");
+                        qDiv.className = "q";
+                        qDiv.textContent = it.q;
+                        const chs = document.createElement("div");
+                        chs.className = "chs";
+                        const name = `mcq_${card.id}_${itemIdx}`;
+                        const savedVal = cSaved.mcq ? cSaved.mcq[itemIdx] : null;
+                        const optList = (cOrder.mcqOpts && cOrder.mcqOpts[itemIdx])
+                          ? cOrder.mcqOpts[itemIdx]
+                          : it.opts.map((text, idx) => ({ text, isAns: idx === it.ans }));
+                        optList.forEach((optObj, i) => {
+                          const lbl = document.createElement("label");
+                          const r = document.createElement("input");
+                          r.type = "radio";
+                          r.name = name;
+                          r.value = optObj.isAns ? "1" : "0";
+                          r.dataset.ans = "1";
+                          if (savedVal !== null && String(savedVal) === String(i)) r.checked = true;
+                          r.addEventListener("change", saveState);
+                          lbl.append(r, " ", optObj.text);
+                          chs.appendChild(lbl);
+                        });
+                        li.append(qDiv, chs);
+                      } else if (card.type === "chips") {
+                        const parts = it.q.split("___");
+                        const slot = document.createElement("span");
+                        const sVal = (cSaved.slots && cSaved.slots[itemIdx]) || "";
+                        slot.className = "slot" + (sVal ? " f" : "");
+                        slot.textContent = sVal || "Chạm để điền";
+                        slot.dataset.ans = it.slot;
+                        slot.dataset.val = sVal;
+                        slot.addEventListener("click", () => {
+                          if (selectedChip) {
+                            slot.textContent = selectedChip;
+                            slot.dataset.val = selectedChip;
+                            slot.classList.add("f");
+                          } else if (slot.dataset.val) {
+                            slot.textContent = "Chạm để điền";
+                            slot.dataset.val = "";
+                            slot.classList.remove("f");
+                          }
+                          saveState();
+                        });
+                        li.append(slot, (parts[1] || parts[0]).trim());
+                      }
+
+                      if (it.exp) {
+                        const exp = document.createElement("div");
+                        exp.className = "ee tchr";
+                        exp.textContent = "💡 " + it.exp;
+                        li.appendChild(exp);
+                      }
+
+                      ol.appendChild(li);
+                    });
+
+                    cEl.appendChild(ol);
+
+                    const row = document.createElement("div");
+                    row.className = "row";
+                    const btnGroup = document.createElement("div");
+                    btnGroup.className = "btn-group";
+
+                    const btnCheck = document.createElement("button");
+                    btnCheck.type = "button";
+                    btnCheck.className = "btn-pri";
+                    btnCheck.textContent = "Kiểm tra đáp án";
+
+                    const btnShowCardAns = document.createElement("button");
+                    btnShowCardAns.type = "button";
+                    btnShowCardAns.className = "btn-sys tchr";
+                    btnShowCardAns.textContent = "Hiện đáp án";
+                    btnShowCardAns.addEventListener("click", () => revealCardAnswers(cEl));
+
+                    const btnResetCard = document.createElement("button");
+                    btnResetCard.type = "button";
+                    btnResetCard.className = "btn-sys";
+                    btnResetCard.textContent = "Làm lại";
+
+                    const sc = document.createElement("span");
+                    sc.className = "sc";
+
+                    btnCheck.addEventListener("click", () => {
+                      let right = 0;
+                      let answered = 0;
+                      const total = ol.querySelectorAll(":scope > li").length;
+
+                      ol.querySelectorAll(":scope > li").forEach(li => {
+                        li.classList.remove("ok", "bad");
+                        const expEl = li.querySelector(".ee.tchr");
+                        if (expEl) expEl.classList.remove("show-wrong");
+
+                        const box = li.querySelector(".dd-box");
+                        const inp = li.querySelector("input[type='text']");
+                        const rad = li.querySelector("input[type='radio']:checked");
+                        const slot = li.querySelector(".slot");
+
+                        let hasAnswer = false;
+                        let isCorrect = false;
+
+                        if (box) {
+                          hasAnswer = Boolean(box.dataset.val);
+                          isCorrect = hasAnswer && (box.dataset.val === box.dataset.ans);
+                        } else if (inp) {
+                          const val = normalizeText(inp.value);
+                          hasAnswer = val.length > 0;
+                          const accepted = JSON.parse(inp.dataset.ans);
+                          isCorrect = hasAnswer && accepted.includes(val);
+                        } else if (rad) {
+                          hasAnswer = true;
+                          isCorrect = Number(rad.value) === Number(rad.dataset.ans);
+                        } else if (slot) {
+                          hasAnswer = Boolean(slot.dataset.val);
+                          isCorrect = hasAnswer && (slot.dataset.val === slot.dataset.ans);
+                        }
+
+                        if (!hasAnswer) return;
+                        answered++;
+
+                        if (isCorrect) {
+                          right++;
+                          li.classList.add("ok");
+                        } else {
+                          li.classList.add("bad");
+                          if (expEl) expEl.classList.add("show-wrong");
+                        }
+                      });
+
+                      sc.textContent = answered === 0
+                        ? `Chưa chọn câu nào (${total} câu)`
+                        : `Kết quả: ${right} / ${answered} câu đã làm (Tổng ${total} câu)`;
+                      saveState();
+                    });
+
+                    btnResetCard.addEventListener("click", () => {
+                      clearCardAnswers(cEl);
+                      saveState();
+                    });
+
+                    btnGroup.append(btnCheck, btnShowCardAns, btnResetCard);
+                    row.append(btnGroup, sc);
+                    cEl.appendChild(row);
+                  }
+
+                  wrap.appendChild(cEl);
+                });
+
+                if (sec.note) {
+                  const tn = document.createElement("details");
+                  tn.className = "tn";
+                  tn.open = true;
+                  tn.innerHTML = `<summary>📌 Ghi chú dành cho giáo viên</summary><p>${sec.note}</p>`;
+                  wrap.appendChild(tn);
+                }
+
+                const foot = document.createElement("div");
+                foot.className = "foot-flex";
+                if (idx > 0) {
+                  const prev = document.createElement("button");
+                  prev.type = "button";
+                  prev.className = "btn-sys";
+                  prev.textContent = "← Phần trước";
+                  prev.addEventListener("click", () => {
+                    activeSec = SECTIONS[idx - 1].id;
+                    saveState();
+                    updateView();
+                  });
+                  foot.appendChild(prev);
+                } else {
+                  foot.appendChild(document.createElement("span"));
+                }
+
+                if (idx < SECTIONS.length - 1) {
+                  const next = document.createElement("button");
+                  next.type = "button";
+                  next.className = "btn-pri";
+                  next.textContent = "Phần tiếp theo →";
+                  next.addEventListener("click", () => {
+                    activeSec = SECTIONS[idx + 1].id;
+                    saveState();
+                    updateView();
+                  });
+                  foot.appendChild(next);
+                }
+
+                wrap.appendChild(foot);
+                sEl.appendChild(wrap);
+                mainEl.appendChild(sEl);
+              });
+
+              updateProgress();
+            }
+
+            function updateView() {
+              document.querySelectorAll("nav button").forEach((b, i) => {
+                b.classList.toggle("on", SECTIONS[i].id === activeSec);
+              });
+              document.querySelectorAll(".sec").forEach(s => {
+                s.classList.toggle("on", s.id === "sec-" + activeSec);
+              });
+              updateProgress();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function updateProgress() {
+              const idx = SECTIONS.findIndex(s => s.id === activeSec);
+              const pct = ((idx + 1) / SECTIONS.length) * 100;
+              barEl.style.width = pct + "%";
+            }
+
+            render();
+            saveState();
+    </script>
+</body>
+</html>
