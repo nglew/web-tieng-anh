@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Pathways 2 R&amp;W – Unit 8: Building Wonders (Tr. 142–152)</title>
+    <title>Pathways 2 R&amp;W – Unit 8: Building Wonders</title>
     <style>
         :root {
             --pink-main: #f1c0e8;
@@ -34,9 +34,9 @@
 
         body.dark-theme {
             --pink-main: #4a2243;
-            --pink-bar: #231722;
+            --pink-bar: rgba(35, 23, 34, 0.88);
             --pink-bar-border: #472842;
-            --pink-soft: #1e1922;
+            --pink-soft: rgba(30, 25, 34, 0.86);
             --pink-tint: #281b26;
             --pink-border: #7c3f70;
             --pink-deep: #f4a8e4;
@@ -46,17 +46,17 @@
             --blue-hover-border: #60a5fa;
             --blue-hover-text: #eff6ff;
             --blue-hover-shadow: rgba(37, 99, 235, 0.36);
-            --bg: #121216;
-            --surface-elevated: #17171d;
-            --card: #1b1b22;
+            --bg: #0f1018;
+            --surface-elevated: rgba(23, 23, 31, 0.88);
+            --card: rgba(27, 27, 36, 0.88);
             --text: #f4eef6;
             --subtext: #d8bfd6;
             --muted: #b79ab5;
             --border: #332734;
             --ok: #4ade80;
-            --ok-bg: #13281b;
+            --ok-bg: rgba(19, 40, 27, 0.9);
             --no: #fb7185;
-            --no-bg: #2b141a;
+            --no-bg: rgba(43, 20, 26, 0.9);
         }
 
         * {
@@ -75,17 +75,89 @@
             transition: background 0.2s ease, color 0.2s ease, font-size 0.18s ease;
         }
 
-            body.projector-zoom {
-                font-size: 19px;
+        #meteor-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        body.dark-theme #meteor-canvas {
+            opacity: 1;
+        }
+
+        body:not(.dark-theme) #meteor-canvas {
+            display: none;
+        }
+
+        #ice-trail-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        #cute-sparkle-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 25;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .cute-sparkle {
+            position: absolute;
+            font-size: 16px;
+            line-height: 1;
+            user-select: none;
+            transform: translate(-50%, -50%) scale(0.7);
+            animation: cutePopFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cutePopFloat {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -40%) scale(0.6) rotate(0deg);
             }
 
-                body.projector-zoom .card h3 {
-                    font-size: 20.5px;
-                }
+            25% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--dx, 0px) * 0.4), calc(-50% - 14px)) scale(1.12) rotate(12deg);
+            }
 
-                body.projector-zoom .sec-title-row h2 {
-                    font-size: 25px;
-                }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 46px)) scale(0.85) rotate(-14deg);
+            }
+        }
+
+        header,
+        .teacher-ribbon,
+        #prog,
+        .nav-band,
+        main,
+        footer.global-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        body.projector-zoom {
+            font-size: 19px;
+        }
+
+            body.projector-zoom .card h3 {
+                font-size: 20.5px;
+            }
+
+            body.projector-zoom .sec-title-row h2 {
+                font-size: 25px;
+            }
 
         header {
             position: sticky;
@@ -96,6 +168,8 @@
             border-bottom: 2px solid var(--pink-bar-border);
             padding: 12px 18px;
             box-shadow: 0 4px 16px rgba(157, 43, 132, 0.09);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
         }
 
         .wrap-inner {
@@ -465,6 +539,265 @@
             margin: 0 0 16px;
             font-size: 14.5px;
             color: var(--muted);
+        }
+
+        .local-video-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            background: var(--pink-soft);
+            border: 1.5px dashed var(--pink-border);
+            font-size: 13.5px;
+            color: var(--subtext);
+        }
+
+        .local-video-name {
+            font-weight: 700;
+            color: var(--pink-deep);
+            overflow-wrap: anywhere;
+        }
+
+        .player-shell {
+            border-radius: 14px;
+            overflow: hidden;
+            background: #090b12;
+            border: 1.5px solid var(--pink-border);
+            box-shadow: 0 12px 28px rgba(15, 16, 24, 0.22);
+        }
+
+            .player-shell:fullscreen {
+                border-radius: 0;
+                border: none;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background: #06070c;
+            }
+
+        .video-frame-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #090b12;
+            overflow: hidden;
+        }
+
+        .player-shell:fullscreen .video-frame-box {
+            flex: 1;
+            aspect-ratio: auto;
+            width: 100%;
+        }
+
+        .video-frame-box video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            cursor: pointer;
+        }
+
+        .ice-mascot {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0c4a6e;
+            border: 1.5px solid #7dd3fc;
+            box-shadow: 0 8px 18px rgba(14, 165, 233, 0.28);
+            font-size: 12px;
+            font-weight: 700;
+            pointer-events: none;
+            animation: mascotBob 2.6s ease-in-out infinite;
+        }
+
+        body.dark-theme .ice-mascot {
+            background: rgba(18, 33, 48, 0.88);
+            color: #bae6fd;
+            border-color: #38bdf8;
+        }
+
+        .ice-mascot .blush {
+            color: #f472b6;
+            font-size: 11px;
+        }
+
+        @keyframes mascotBob {
+            0%, 100% {
+                transform: translateY(0px) rotate(-1.5deg);
+            }
+
+            50% {
+                transform: translateY(-4px) rotate(2deg);
+            }
+        }
+
+        .center-play-btn {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 68px;
+            min-height: 68px;
+            padding: 0;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #c039a2, #1d4ed8);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 4;
+        }
+
+            .center-play-btn.hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+        @media (hover: hover) {
+            .center-play-btn:hover {
+                transform: translate(-50%, calc(-50% - 5px));
+                background: linear-gradient(135deg, #1d4ed8, #2563eb);
+                border-color: #ffffff;
+                color: #ffffff;
+                box-shadow: 0 18px 34px rgba(29, 78, 216, 0.55);
+            }
+        }
+
+        .v-deck {
+            background: linear-gradient(180deg, rgba(24, 16, 26, 0.96), rgba(14, 12, 20, 0.99));
+            border-top: 1px solid rgba(241, 192, 232, 0.22);
+            padding: 10px 14px 12px;
+            color: #f8f2fa;
+        }
+
+        .v-scrubber-wrap {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        input[type="range"].v-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #c039a2 var(--pct, 0%), rgba(255, 255, 255, 0.18) var(--pct, 0%));
+            cursor: pointer;
+            outline: none;
+            box-shadow: none;
+            padding: 0;
+            min-height: 0;
+            border: none;
+        }
+
+            input[type="range"].v-range:hover {
+                transform: none;
+                box-shadow: none;
+            }
+
+            input[type="range"].v-range::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #f1c0e8;
+                border: 2px solid #1d4ed8;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+                cursor: pointer;
+                transition: transform 0.15s ease, background 0.15s ease;
+            }
+
+                input[type="range"].v-range::-webkit-slider-thumb:hover {
+                    transform: scale(1.18);
+                    background: #dbeafe;
+                }
+
+            input[type="range"].v-range::-moz-range-thumb {
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #f1c0e8;
+                border: 2px solid #1d4ed8;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+                cursor: pointer;
+            }
+
+        .v-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .v-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .v-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fdf4fc;
+            border: 1px solid rgba(241, 192, 232, 0.34);
+            border-radius: 8px;
+            padding: 5px 10px;
+            min-height: 34px;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+            .v-btn.primary-play {
+                background: #c039a2;
+                border-color: #f1c0e8;
+                color: #ffffff;
+                padding: 5px 13px;
+            }
+
+        @media (hover: hover) {
+            .v-btn:hover {
+                transform: translateY(-4px);
+                background: var(--blue-hover-bg);
+                border-color: var(--blue-hover-border);
+                color: var(--blue-hover-text);
+                box-shadow: 0 8px 16px var(--blue-hover-shadow);
+            }
+        }
+
+        .v-time {
+            font-variant-numeric: tabular-nums;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #f4d6ee;
+            padding: 0 4px;
+        }
+
+        .v-vol-range {
+            width: 76px;
+            --pct: 100%;
         }
 
         ol.items {
@@ -839,15 +1172,18 @@
                 color: var(--pink-deep);
             }
 
+            .tn p {
+                margin: 8px 0 0;
+            }
+
         body.student .tn,
         body.student .tchr {
             display: none;
         }
 
-            body.student li.bad .tchr.show-wrong,
-            body.student .tchr.force-show {
-                display: block;
-            }
+        body.student li.bad .tchr.show-wrong {
+            display: block;
+        }
 
         .foot-flex {
             display: flex;
@@ -963,9 +1299,14 @@
             }
 
         @media (prefers-reduced-motion: reduce) {
+            #meteor-canvas,
+            #ice-trail-canvas,
+            .ice-mascot,
+            .cute-sparkle,
             .modal-backdrop,
             .modal-card,
             .toast-notice {
+                animation: none;
                 transition: none;
             }
         }
@@ -984,6 +1325,10 @@
 
             .card {
                 padding: 18px 16px;
+            }
+
+            .v-vol-range {
+                width: 58px;
             }
 
             .dd-box {
@@ -1006,13 +1351,17 @@
     </style>
 </head>
 <body class="student">
+    <canvas id="meteor-canvas" aria-hidden="true"></canvas>
+    <canvas id="ice-trail-canvas" aria-hidden="true"></canvas>
+    <div id="cute-sparkle-layer" aria-hidden="true"></div>
+
     <header>
         <div class="wrap-inner header-flex">
             <div class="brand">
-                <span class="unit-tag">UNIT 8</span>
+                <span class="unit-tag">🏛️ UNIT 8</span>
                 <div>
                     <h1>Building Wonders: Great Monuments &amp; Architecture</h1>
-                    <small>Pathways 2 Reading &amp; Writing · hanhcute</small>
+                    <small>✨ Pathways 2 Reading &amp; Writing · iembuniuoi</small>
                 </div>
             </div>
 
@@ -1021,23 +1370,23 @@
                     <span class="timer-dot" aria-hidden="true"></span>
                     <span id="tm">00:00</span>
                     <span class="timer-actions">
-                        <button id="t1" class="timer-btn" type="button" title="Bắt đầu / Tạm dừng" aria-label="Bắt đầu hoặc tạm dừng">▶</button>
-                        <button id="t2" class="timer-btn" type="button" title="Đặt lại thời gian" aria-label="Đặt lại thời gian">↻</button>
+                        <button id="t1" class="timer-btn" type="button" title="Start / Pause" aria-label="Start or pause timer">▶</button>
+                        <button id="t2" class="timer-btn" type="button" title="Reset timer" aria-label="Reset timer">↻</button>
                     </span>
                 </div>
 
-                <button id="dark-btn" class="btn-sys btn-icon" type="button" title="Chuyển sang nền đen" aria-label="Chuyển sang nền đen"></button>
-                <button id="mode" class="btn-pri" type="button">Teacher Mode</button>
+                <button id="dark-btn" class="btn-sys btn-icon" type="button" title="Switch to dark mode" aria-label="Switch to dark mode"></button>
+                <button id="mode" class="btn-pri" type="button">🎓 Teacher Mode</button>
             </div>
         </div>
     </header>
 
     <div class="teacher-ribbon">
         <div class="wrap-inner teacher-ribbon-inner">
-            <div><span class="teacher-badge">TEACHER MODE:</span> Đang hiển thị ghi chú giảng dạy, giải thích và nút điền nhanh đáp án trên từng bài.</div>
+            <div><span class="teacher-badge">👩‍🏫 TEACHER MODE:</span> Classroom tips, answer rationales, and quick-fill answer controls are active.</div>
             <div class="btn-group">
-                <button id="zoom-btn" class="btn-sys btn-mini" type="button">Phóng to chữ: Tắt</button>
-                <button id="reveal-all-btn" class="btn-sys btn-mini" type="button">Hiện đáp án phần này</button>
+                <button id="zoom-btn" class="btn-sys btn-mini" type="button">🔍 Projector Zoom: Off</button>
+                <button id="reveal-all-btn" class="btn-sys btn-mini" type="button">✅ Reveal Section Answers</button>
             </div>
         </div>
     </div>
@@ -1056,22 +1405,22 @@
         <div class="wrap-inner">
             <div class="global-footer-box">
                 <div class="global-footer-info">
-                    Đáp án được trộn ngẫu nhiên và dữ liệu làm bài tự động lưu cho Unit 8 (Trang 142–152).
+                    🎲 Options are shuffled and progress is saved automatically for Unit 8.
                 </div>
-                <button id="reset-all-btn" class="btn-danger" type="button">Reset tất cả</button>
+                <button id="reset-all-btn" class="btn-danger" type="button">🗑️ Reset All</button>
             </div>
         </div>
     </footer>
 
     <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc">
         <div class="modal-card">
-            <h2 id="reset-modal-title" class="modal-title">Làm mới toàn bộ Unit 8?</h2>
+            <h2 id="reset-modal-title" class="modal-title">⚠️ Reset all of Unit 8?</h2>
             <p id="reset-modal-desc" class="modal-desc">
-                Thao tác này sẽ xóa sạch toàn bộ đáp án đã làm, trộn lại thứ tự lựa chọn và đưa thời gian về <strong>00:00</strong>.
+                This will clear all saved answers, reshuffle option order, and reset the timer back to <strong>00:00</strong>.
             </p>
             <div class="modal-actions">
-                <button id="cancel-reset-btn" class="btn-sys" type="button">Hủy</button>
-                <button id="confirm-reset-btn" class="btn-danger-solid" type="button">Xóa toàn bộ</button>
+                <button id="cancel-reset-btn" class="btn-sys" type="button">Cancel</button>
+                <button id="confirm-reset-btn" class="btn-danger-solid" type="button">🗑️ Reset Everything</button>
             </div>
         </div>
     </div>
@@ -1079,14 +1428,15 @@
     <div id="toast" class="toast-notice" role="status" aria-live="polite"></div>
 
     <script>
-            const STORAGE_KEY = "pathways2_unit8_p142_152_v21";
+            const STORAGE_KEY = "pathways2_unit8_cute_v31";
+            const DEFAULT_LOCAL_VIDEO = "./a-daring-design.mp4";
             let memoryFallback = {};
 
             const MOON_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"/></svg>`;
             const SUN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2.5 12H5M19 12h2.5M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>`;
 
             const GAUDI_PURPOSES = [
-              "-- Chọn mục đích --",
+              "-- Select purpose --",
               "to provide some biographical information about Gaudí",
               "to explain Gaudí’s ideas about architecture",
               "to describe what inspired the design of La Sagrada Família",
@@ -1095,7 +1445,7 @@
             ];
 
             const NATURE_ITEMS = [
-              "-- Chọn từ --",
+              "-- Select item --",
               "trees",
               "sea and land animals (turtles, tortoises, reptiles, birds)",
               "algae",
@@ -1107,42 +1457,42 @@
             const SECTIONS = [
               {
                 id: "p142",
-                step: "Phần 1",
+                step: "🏛️ Part 1",
                 title: "Explore the Theme: Great Monuments",
-                min: "15 phút",
+                min: "15 min",
                 cards: [
                   {
                     id: "c142_b",
-                    title: "B. Vocabulary – Từ vựng trọng tâm (religious, symbol, structure)",
-                    inst: "Chọn từ đúng tương ứng với từng định nghĩa.",
+                    title: "🔤 B. Vocabulary – Core Words",
+                    inst: "Choose the word that matches each definition.",
                     type: "select",
                     items: [
-                      { q: "1. ___ (adj) having or showing belief in a god or a group of gods", opts: ["-- Chọn từ --", "religious", "symbol", "structure"], ans: "religious", exp: "'Religious' = thuộc về tôn giáo, tín ngưỡng (như Göbekli Tepe)." },
-                      { q: "2. ___ (n) a shape, design, or object that represents something else", opts: ["-- Chọn từ --", "religious", "symbol", "structure"], ans: "symbol", exp: "'Symbol' = biểu tượng (như Taj Mahal tượng trưng cho tình yêu)." },
-                      { q: "3. ___ (n) something that has been built", opts: ["-- Chọn từ --", "religious", "symbol", "structure"], ans: "structure", exp: "'Structure' = công trình kiến trúc / vật được xây dựng." }
+                      { q: "1. ___ (adj) having or showing belief in a god or a group of gods", opts: ["-- Select word --", "religious", "symbol", "structure"], ans: "religious", exp: "Teaching tip: Connect 'religious' to sacred or spiritual sites like Göbekli Tepe." },
+                      { q: "2. ___ (n) a shape, design, or object that represents something else", opts: ["-- Select word --", "religious", "symbol", "structure"], ans: "symbol", exp: "Teaching tip: Ask students what idea or emotion a monument stands for (e.g., devotion or national identity)." },
+                      { q: "3. ___ (n) something that has been built", opts: ["-- Select word --", "religious", "symbol", "structure"], ans: "structure", exp: "Teaching tip: Contrast 'structure' (physical built form) with 'symbol' (abstract meaning)." }
                     ]
                   },
                   {
                     id: "c142_a",
-                    title: "A. Exploring the Theme – Lý do xây dựng & Công trình muốn thăm",
-                    inst: "Trả lời: Vì sao con người xây dựng các công trình lớn / di tích và bạn muốn thăm công trình nào nhất?",
+                    title: "🌍 A. Exploring the Theme – Purposes & Personal Choice",
+                    inst: "Answer why people build major monuments and which one you would most like to visit.",
                     type: "essay",
                     placeholder: "1. Humans build monuments to honor leaders, express religious beliefs, or create symbols...\n2. I would most like to visit ...",
-                    sample: "1. Humans build monuments to honor leaders, mark historical events, express religious beliefs, or create lasting symbols. 2. I would most like to visit the Taj Mahal or Stonehenge because of their history and design."
+                    sample: "Teaching tip & model response: Elicit 2–3 reasons before writing. Model: '1. People build monuments to honor leaders, preserve history, express religious beliefs, or create lasting symbols. 2. I would most like to visit the Taj Mahal or Stonehenge because of their history and design.'"
                   }
                 ],
-                note: "Trang 142–143: Khai thác các công trình lớn (pyramids, Taj Mahal, Mount Rushmore, Göbekli Tepe, Stonehenge, Sankore Mosque)."
+                note: "Classroom guide: Warm up with the opener photo and elicit what students already know about pyramids, the Taj Mahal, Mount Rushmore, Göbekli Tepe, Stonehenge, and Sankore Mosque."
               },
               {
                 id: "p144",
-                step: "Phần 2",
+                step: "📖 Part 2",
                 title: "Reading 1: Preparing to Read",
-                min: "15 phút",
+                min: "15 min",
                 cards: [
                   {
                     id: "c144_a",
-                    title: "A. Building Vocabulary – Từ vựng Reading 1 (Tr.145–148)",
-                    inst: "Chạm chọn từ trên thanh từ vựng rồi chạm vào ô trống để điền (chạm lại ô đã điền để xóa).",
+                    title: "🧩 A. Building Vocabulary – Reading 1 Key Terms",
+                    inst: "Tap a word in the bank, then tap a blank slot to place it (tap a filled slot to clear).",
                     type: "chips",
                     chips: ["sculpture", "committed to", "inspiration", "theme", "architect", "illustrate", "style"],
                     items: [
@@ -1157,190 +1507,194 @@
                   },
                   {
                     id: "c144_bc",
-                    title: "B & C. Using Vocabulary & Brainstorming – Thiên nhiên trong kiến trúc",
-                    inst: "Ghi ý tưởng kiến trúc lấy cảm hứng từ 4 nhóm: The sky, Animals, Water, Plants.",
+                    title: "🌿 B & C. Using Vocabulary & Brainstorming – Nature in Architecture",
+                    inst: "Jot down architectural ideas inspired by four categories: The sky, Animals, Water, and Plants.",
                     type: "essay",
                     placeholder: "- The sky: ...\n- Animals: ...\n- Water: ...\n- Plants: ...",
-                    sample: "- The sky: glass roof reflecting clouds/stars. - Animals: bird-wing curves or snail spirals. - Water: flowing wave-like walls. - Plants: tree-trunk pillars and leaf patterns."
+                    sample: "Teaching tip & model notes: Have pairs share quick visual sketches or metaphors. Model: '- The sky: glass roof reflecting clouds/stars. - Animals: bird-wing curves or snail spirals. - Water: flowing wave-like walls. - Plants: tree-trunk pillars and leaf patterns.'"
                   }
                 ],
-                note: "Trang 144: Ôn từ vựng khóa của bài đọc La Sagrada Família và động não theo chủ đề thiên nhiên."
+                note: "Classroom guide: Check part of speech and collocations (e.g., 'committed to + noun/gerund', 'get inspiration from') before moving into La Sagrada Família."
               },
               {
                 id: "p149",
-                step: "Phần 3",
+                step: "⛪ Part 3",
                 title: "Understanding the Reading",
-                min: "20 phút",
+                min: "20 min",
                 cards: [
                   {
                     id: "c149_a",
-                    title: "A. Understanding Main Ideas – Mục đích từng đoạn (Paragraphs B–F)",
-                    inst: "Chọn mục đích đúng cho mỗi đoạn trong bài đọc về La Sagrada Família.",
+                    title: "🎯 A. Understanding Main Ideas – Paragraph Purposes",
+                    inst: "Select the main purpose for each paragraph in the reading about La Sagrada Família.",
                     type: "select",
                     items: [
-                      { q: "1. Paragraph B → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[1], exp: "Đoạn B giới thiệu tiểu sử Gaudí: sinh năm 1852, học kiến trúc ở Barcelona, dồn tâm huyết cho công trình." },
-                      { q: "2. Paragraph C → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[2], exp: "Đoạn C trình bày quan điểm kiến trúc của Gaudí: thiên nhiên và các đường cong." },
-                      { q: "3. Paragraph D → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[3], exp: "Đoạn D mô tả cảm hứng từ thiên nhiên bên trong và bên ngoài nhà thờ." },
-                      { q: "4. Paragraph E → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[4], exp: "Đoạn E nói về mô hình 3D và cách các kiến trúc sư kế nhiệm tiếp tục xây dựng." },
-                      { q: "5. Paragraph F → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[5], exp: "Đoạn F liên kết thiết kế lấy cảm hứng từ tự nhiên của Gaudí với ngành biomimetics." }
+                      { q: "1. Paragraph B → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[1], exp: "Teaching tip: Paragraph B covers Gaudí's background (born 1852, studied architecture in Barcelona) and lifelong dedication." },
+                      { q: "2. Paragraph C → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[2], exp: "Teaching tip: Paragraph C focuses on Gaudí's philosophy that nature and curves belong in architecture." },
+                      { q: "3. Paragraph D → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[3], exp: "Teaching tip: Paragraph D highlights specific natural inspirations inside and outside the basilica." },
+                      { q: "4. Paragraph E → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[4], exp: "Teaching tip: Paragraph E explains how 3D models and successor architects carry the project forward." },
+                      { q: "5. Paragraph F → ___", opts: GAUDI_PURPOSES, ans: GAUDI_PURPOSES[5], exp: "Teaching tip: Paragraph F connects Gaudí's natural designs to modern biomimetics." }
                     ]
                   },
                   {
                     id: "c149_b",
-                    title: "B. Understanding Details – Thiết kế lấy cảm hứng từ thiên nhiên (Tr.145–148)",
-                    inst: "Chọn hình ảnh / vật thể trong tự nhiên tương ứng với từng chi tiết kiến trúc.",
+                    title: "🌳 B. Understanding Details – Nature-Inspired Design",
+                    inst: "Match each architectural element with its natural inspiration.",
                     type: "select",
                     items: [
-                      { q: "1. Pillars (cột trụ) → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[1], exp: "Các cột trụ bên trong nhà thờ vươn lên như thân cây tạo thành 'khu rừng'." },
-                      { q: "2. Sculptures and carvings (điêu khắc và chạm khắc) → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[2], exp: "Bên ngoài có tượng điêu khắc rùa biển, rùa cạn, bò sát và chim." },
-                      { q: "3. Natural Windows (cửa sổ) → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[3], exp: "Hình dáng cửa sổ gợi liên tưởng đến tảo biển (algae)." },
-                      { q: "4. Tower Tops & Wall Decorations (đỉnh tháp & trang trí tường) → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[4], exp: "Đỉnh tháp mô phỏng tinh thể (pyrite), hạt và cỏ; tường có đường nét dây leo (vines)." }
+                      { q: "1. Pillars → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[1], exp: "Teaching tip: Point out how branching interior pillars create the feeling of walking through a forest of trees." },
+                      { q: "2. Sculptures and carvings → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[2], exp: "Teaching tip: Exterior carvings feature sea/land creatures such as turtles, tortoises, reptiles, and birds." },
+                      { q: "3. Natural Windows → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[3], exp: "Teaching tip: Window forms echo marine shapes like algae." },
+                      { q: "4. Tower Tops & Wall Decorations → ___", opts: NATURE_ITEMS, ans: NATURE_ITEMS[4], exp: "Teaching tip: Tower tops reflect crystals, grains, and grasses, while wall motifs echo climbing vines." }
                     ]
                   },
                   {
                     id: "c149_c",
-                    title: "C. Critical Thinking – Diễn giải câu trích dẫn",
-                    inst: "Chọn câu trả lời diễn giải đúng câu nói của Gaudí: 'My client is not in a hurry.'",
+                    title: "💬 C. Critical Thinking – Interpreting Gaudí’s Quote",
+                    inst: "Choose the interpretation that best explains Gaudí’s remark: 'My client is not in a hurry.'",
                     type: "mcq",
                     items: [
                       {
                         q: "Who was Gaudí referring to when he said, 'My client is not in a hurry'?",
                         opts: [
-                          "God (Thượng đế) – công trình tôn giáo không bị gấp gáp về thời gian hoàn thiện.",
+                          "God – a sacred project is not bound by a rushed deadline.",
                           "The mayor of Barcelona."
                         ],
                         ans: 0,
-                        exp: "Gaudí coi công trình phục vụ tôn giáo / Thượng đế nên không vội vã hoàn thành."
+                        exp: "Teaching tip: Ask students how this mindset affects quality, patience, and long-term construction."
                       }
                     ]
                   },
                   {
                     id: "c149_d",
-                    title: "D. Reflecting – Hoàn thành nhận xét của bạn về thiết kế của Gaudí",
-                    inst: "Viết tiếp: 'I like / don’t like the design of La Sagrada Família because ...'",
+                    title: "✍️ D. Reflecting – Personal Response to Gaudí’s Design",
+                    inst: "Complete the sentence: 'I like / don’t like the design of La Sagrada Família because ...'",
                     type: "essay",
                     placeholder: "I like the design of La Sagrada Família because ...",
-                    sample: "I like the design of La Sagrada Família because combining nature with architecture makes the space feel alive and unique."
+                    sample: "Teaching tip & model response: Encourage students to support their opinion with a detail from the text or photos. Model: 'I like the design of La Sagrada Família because combining nature with architecture makes the space feel alive and unique.'"
                   }
                 ],
-                note: "Trang 149: Kết nối ý chính từng đoạn (B–F), chi tiết tự nhiên (Tr.145–148) và phân tích trích dẫn."
+                note: "Classroom guide: Have students scan for topic signals in each paragraph before locking in main ideas, then verify details from the reading."
               },
               {
                 id: "p150",
-                step: "Phần 4",
+                step: "🔎 Part 4",
                 title: "Developing Reading Skills",
-                min: "15 phút",
+                min: "15 min",
                 cards: [
                   {
                     id: "c150_a",
-                    title: "A. Matching – Xác định loại thông tin cần tìm khi quét bài (Scanning)",
-                    inst: "Chọn đúng loại thông tin (height, year, distance, place) cho từng câu hỏi.",
+                    title: "🏷️ A. Matching – Information Types for Scanning",
+                    inst: "Select the target information category (height, year, distance, place) for each question.",
                     type: "select",
                     items: [
-                      { q: "1. How far is Rapa Nui from Chile? → ___", opts: ["-- Chọn loại thông tin --", "distance", "year", "place", "height"], ans: "distance", exp: "'How far' hỏi về khoảng cách (distance)." },
-                      { q: "2. When did people probably first come to Rapa Nui? → ___", opts: ["-- Chọn loại thông tin --", "distance", "year", "place", "height"], ans: "year", exp: "'When ... first come' tìm mốc thời gian / năm (year)." },
-                      { q: "3. Where did these people come from? → ___", opts: ["-- Chọn loại thông tin --", "distance", "year", "place", "height"], ans: "place", exp: "'Where' hỏi về địa điểm / nơi chốn (place)." },
-                      { q: "4. How tall are the statues? → ___", opts: ["-- Chọn loại thông tin --", "distance", "year", "place", "height"], ans: "height", exp: "'How tall' hỏi về chiều cao (height)." }
+                      { q: "1. How far is Rapa Nui from Chile? → ___", opts: ["-- Select type --", "distance", "year", "place", "height"], ans: "distance", exp: "Teaching tip: 'How far' signals a measurement of distance." },
+                      { q: "2. When did people probably first come to Rapa Nui? → ___", opts: ["-- Select type --", "distance", "year", "place", "height"], ans: "year", exp: "Teaching tip: 'When ... first come' signals a time or year." },
+                      { q: "3. Where did these people come from? → ___", opts: ["-- Select type --", "distance", "year", "place", "height"], ans: "place", exp: "Teaching tip: 'Where' signals a location or place." },
+                      { q: "4. How tall are the statues? → ___", opts: ["-- Select type --", "distance", "year", "place", "height"], ans: "height", exp: "Teaching tip: 'How tall' signals a vertical measurement (height)." }
                     ]
                   },
                   {
                     id: "c150_b",
-                    title: "B. Scanning – Quét thông tin đoạn văn về Rapa Nui (Easter Island)",
-                    inst: "Điền đáp án tìm được từ đoạn văn về Rapa Nui.",
+                    title: "🗿 B. Scanning – Rapa Nui (Easter Island) Passage",
+                    inst: "Type the exact figures or words scanned from the Rapa Nui passage.",
                     type: "fill",
                     items: [
-                      { q: "1. Distance west of Chile: ___ miles (3,700 kilometers)", ans: ["2,300", "2300"], exp: "Rapa Nui cách Chile 2,300 dặm (3,700 km) về phía tây." },
-                      { q: "2. Approximate year/time sailors sailed to Rapa Nui: around A.D. ___", ans: ["800"], exp: "Các chuyên gia ước đoán khoảng năm 800 SCN (A.D. 800)." },
-                      { q: "3. Place where the sailors came from: the ___ islands", ans: ["polynesian"], exp: "Họ đến từ các đảo Polynesia (Polynesian islands)." },
-                      { q: "4. Approximate height of the moai statues: about ___ feet (4 meters)", ans: ["13"], exp: "Các bức tượng moai cao khoảng 13 feet (4 mét)." }
+                      { q: "1. Distance west of Chile: ___ miles (3,700 kilometers)", ans: ["2,300", "2300"], exp: "Teaching tip: Rapa Nui lies 2,300 miles (3,700 km) west of Chile." },
+                      { q: "2. Approximate year/time sailors sailed to Rapa Nui: around A.D. ___", ans: ["800"], exp: "Teaching tip: Experts estimate arrival around A.D. 800." },
+                      { q: "3. Place where the sailors came from: the ___ islands", ans: ["polynesian"], exp: "Teaching tip: The voyagers sailed from the Polynesian islands." },
+                      { q: "4. Approximate height of the moai statues: about ___ feet (4 meters)", ans: ["13"], exp: "Teaching tip: The moai average about 13 feet (4 meters) in height." }
                     ]
                   },
                   {
                     id: "c150_c",
-                    title: "C. Identifying Relevant Information – Tìm thông tin về La Sagrada Família",
-                    inst: "Chọn đáp án đúng dựa trên bài đọc (Tr.145–148).",
+                    title: "📌 C. Identifying Relevant Information – La Sagrada Família Facts",
+                    inst: "Select the correct answer based on the reading.",
                     type: "mcq",
                     items: [
-                      { q: "1. When did Gaudí die?", opts: ["In 1926", "In 1883", "In 1852"], ans: 0, exp: "Gaudí qua đời năm 1926." },
-                      { q: "2. Who has worked on La Sagrada Família in recent years?", opts: ["Gaudí’s successors, such as architect Mark Burry", "Only Antoni Gaudí himself"], ans: 0, exp: "Những người kế nhiệm như kiến trúc sư Mark Burry đã tiếp tục công trình." },
-                      { q: "3. When is work on La Sagrada Família expected to be finished?", opts: ["In 2026", "In 1939", "In 1910"], ans: 0, exp: "Công trình dự kiến hoàn thành vào năm 2026 (100 năm sau khi Gaudí mất)." }
+                      { q: "1. When did Gaudí die?", opts: ["In 1926", "In 1883", "In 1852"], ans: 0, exp: "Teaching tip: Gaudí died in 1926." },
+                      { q: "2. Who has worked on La Sagrada Família in recent years?", opts: ["Gaudí’s successors, such as architect Mark Burry", "Only Antoni Gaudí himself"], ans: 0, exp: "Teaching tip: Successors like architect Mark Burry have continued the work." },
+                      { q: "3. When is work on La Sagrada Família expected to be finished?", opts: ["In 2026", "In 1939", "In 1910"], ans: 0, exp: "Teaching tip: Completion has been projected around 2026." }
                     ]
                   }
                 ],
-                note: "Trang 150: Luyện kỹ năng scanning tìm số liệu, năm, địa danh và tên riêng."
+                note: "Classroom guide: Time students on scanning tasks so they practice eyes-moving-fast keyword hunting rather than word-by-word reading."
               },
               {
                 id: "p151",
-                step: "Phần 5",
+                step: "🌉 Part 5",
                 title: "Before Viewing: Florence",
-                min: "15 phút",
+                min: "15 min",
                 cards: [
                   {
                     id: "c151_a",
-                    title: "A. Learning About the Topic – Đọc đoạn thông tin về Florence",
-                    inst: "Chọn câu trả lời đúng dựa trên đoạn văn giới thiệu về Florence và cầu Ponte Vecchio.",
+                    title: "🖼️ A. Learning About the Topic – Reading About Florence",
+                    inst: "Choose the correct answer based on the short passage about Florence and Ponte Vecchio.",
                     type: "mcq",
                     items: [
-                      { q: "1. What can tourists do on the Ponte Vecchio?", opts: ["Shop for jewelry and souvenirs on the bridge.", "Visit Botticelli’s The Birth of Venus inside the bridge.", "Cross the bridge built in 1883."], ans: 0, exp: "Dọc cầu Ponte Vecchio có các cửa hàng bán trang sức (jewelry) và quà lưu niệm (souvenirs)." },
-                      { q: "2. Why do you think the historic center of Florence has been called an “open-air museum”?", opts: ["Because its architecture, streets, and gardens showcase art and history outdoors.", "Because there are no buildings in the city center."], ans: 0, exp: "Khu trung tâm lịch sử có nhiều công trình kiến trúc, đường phố và khu vườn đẹp như một bảo tàng ngoài trời." }
+                      { q: "1. What can tourists do on the Ponte Vecchio?", opts: ["Shop for jewelry and souvenirs on the bridge.", "Visit Botticelli’s The Birth of Venus inside the bridge.", "Cross the bridge built in 1883."], ans: 0, exp: "Teaching tip: Highlight the shops selling jewelry and souvenirs along the bridge." },
+                      { q: "2. Why do you think the historic center of Florence has been called an “open-air museum”?", opts: ["Because its architecture, streets, and gardens showcase art and history outdoors.", "Because there are no buildings in the city center."], ans: 0, exp: "Teaching tip: Note how historic streets, squares, and buildings display art right in public view." }
                     ]
                   },
                   {
                     id: "c151_b",
-                    title: "B. Vocabulary in Context – Từ vựng trong ngữ cảnh",
-                    inst: "Chọn từ đúng (semicircle, irregular, bricks, cement) tương ứng với từng định nghĩa.",
+                    title: "🧱 B. Vocabulary in Context – Pre-Viewing Terms",
+                    inst: "Select the matching word (semicircle, irregular, bricks, cement) for each definition.",
                     type: "select",
                     items: [
-                      { q: "1. ___ (adj) not even or balanced in shape or arrangement", opts: ["-- Chọn từ --", "irregular", "semicircle", "bricks", "cement"], ans: "irregular", exp: "'Irregular' = không đều, không cân đối về hình dạng hoặc cách sắp xếp." },
-                      { q: "2. ___ (n) a small, rectangular block made of clay, used in building", opts: ["-- Chọn từ --", "irregular", "semicircle", "bricks", "cement"], ans: "bricks", exp: "'Bricks' = gạch đất nung hình chữ nhật dùng trong xây dựng." },
-                      { q: "3. ___ (n) half of a circle", opts: ["-- Chọn từ --", "irregular", "semicircle", "bricks", "cement"], ans: "semicircle", exp: "'Semicircle' = hình bán nguyệt / nửa hình tròn." },
-                      { q: "4. ___ (n) a powdery substance that hardens when it is mixed with water", opts: ["-- Chọn từ --", "irregular", "semicircle", "bricks", "cement"], ans: "cement", exp: "'Cement' = xi măng, chất dạng bột cứng lại khi trộn với nước." }
+                      { q: "1. ___ (adj) not even or balanced in shape or arrangement", opts: ["-- Select word --", "irregular", "semicircle", "bricks", "cement"], ans: "irregular", exp: "Teaching tip: 'Irregular' describes uneven or non-uniform shapes/arrangements." },
+                      { q: "2. ___ (n) a small, rectangular block made of clay, used in building", opts: ["-- Select word --", "irregular", "semicircle", "bricks", "cement"], ans: "bricks", exp: "Teaching tip: 'Bricks' are rectangular clay blocks used in masonry." },
+                      { q: "3. ___ (n) half of a circle", opts: ["-- Select word --", "irregular", "semicircle", "bricks", "cement"], ans: "semicircle", exp: "Teaching tip: 'Semicircle' means half of a circle (180 degrees)." },
+                      { q: "4. ___ (n) a powdery substance that hardens when it is mixed with water", opts: ["-- Select word --", "irregular", "semicircle", "bricks", "cement"], ans: "cement", exp: "Teaching tip: 'Cement' is a binding powder that hardens with water." }
                     ]
                   }
                 ],
-                note: "Trang 151: Làm rõ nghĩa các từ vựng trước khi xem video về kiến trúc Florence."
+                note: "Classroom guide: Pre-teach these four words before playing the video so students recognize engineering terms right away."
               },
               {
                 id: "p152",
-                step: "Phần 6",
+                step: "🎬 Part 6",
                 title: "Video: A Daring Design",
-                min: "20 phút",
+                min: "20 min",
+                video: {
+                  title: "🎥 Video – A Daring Design",
+                  inst: "Plays local video file from your device (default: ./a-daring-design.mp4 in the same folder as this HTML file)."
+                },
                 cards: [
                   {
                     id: "c152_a",
-                    title: "A. Understanding Main Ideas – Đặc điểm nổi bật của mái vòm Brunelleschi",
-                    inst: "Chọn câu trả lời đúng về mái vòm Brunelleschi.",
+                    title: "🏛️ A. Understanding Main Ideas – Brunelleschi’s Dome",
+                    inst: "Select the correct statement for each question about Brunelleschi’s dome.",
                     type: "mcq",
                     items: [
-                      { q: "1. Which statement about how Brunelleschi’s dome was built is TRUE?", opts: ["No one knows with complete certainty exactly how it was built.", "Its base is a semicircle.", "It was constructed in just a few months."], ans: 0, exp: "Không ai biết chính xác tuyệt đối mọi chi tiết kỹ thuật xây dựng mái vòm." },
-                      { q: "2. What engineering feature allowed the dome to rise without central ground support?", opts: ["It has a base that is a semicircle.", "It was built without a central support system.", "It is made entirely of glass and iron."], ans: 1, exp: "Mái vòm được xây mà không cần hệ thống chống đỡ trung tâm từ nền đất." },
-                      { q: "3. Which global record applies to Brunelleschi’s dome?", opts: ["It has no true center.", "It is the largest brick dome in the world."], ans: 1, exp: "Đây là mái vòm xây bằng gạch lớn nhất thế giới." }
+                      { q: "1. Which statement about how Brunelleschi’s dome was built is TRUE?", opts: ["No one knows with complete certainty exactly how it was built.", "Its base is a semicircle.", "It was constructed in just a few months."], ans: 0, exp: "Teaching tip: Emphasize that exact construction methods remain partly uncertain." },
+                      { q: "2. What engineering feature allowed the dome to rise without central ground support?", opts: ["It has a base that is a semicircle.", "It was built without a central support system.", "It is made entirely of glass and iron."], ans: 1, exp: "Teaching tip: Building without central ground scaffolding was a major breakthrough." },
+                      { q: "3. Which global record applies to Brunelleschi’s dome?", opts: ["It has no true center.", "It is the largest brick dome in the world."], ans: 1, exp: "Teaching tip: It remains the largest brick dome in the world." }
                     ]
                   },
                   {
                     id: "c152_b",
-                    title: "B. Understanding Details – Điền thông tin còn thiếu vào sơ đồ kỹ thuật",
-                    inst: "Điền từ thích hợp (1–6) cho cấu trúc mái vòm, cần cẩu và cách xếp gạch.",
+                    title: "🏗️ B. Understanding Details – Dome Structure, Crane & Bricklaying",
+                    inst: "Fill in items 1–6 based on the technical details in the video.",
                     type: "fill",
                     items: [
-                      { q: "1. The dome has an ___ shell (lớp vỏ bên trong).", ans: ["inner"], exp: "Cấu trúc hai lớp gồm lớp vỏ trong (inner shell) và lớp vỏ ngoài (outer shell)." },
-                      { q: "2. ... and an ___ shell (lớp vỏ bên ngoài).", ans: ["outer"], exp: "Hai lớp vỏ giúp phân tán lực và giảm trọng lượng." },
-                      { q: "3. Rings made of stone and ___ keep the dome from expanding outwards.", ans: ["wood", "iron", "timber"], exp: "Các vòng đai gia cố giữ mái vòm không bị phình ra phía ngoài." },
-                      { q: "4. This machine was used to ___ heavy materials.", ans: ["lift", "raise", "hoist"], exp: "Cần cẩu nâng vật liệu nặng lên cao." },
-                      { q: "5. Brunelleschi placed the bricks in a herringbone pattern, with ___ bricks to hold the others in place.", ans: ["vertical", "locking"], exp: "Các viên gạch giữ/khóa mạch giúp cố định khối gạch xung quanh." },
-                      { q: "6. He likely used ___ to guide the placement of the bricks.", ans: ["ropes", "cords", "lines", "string"], exp: "Dùng dây căng/mốc định hướng để giữ độ cong chuẩn xác." }
+                      { q: "1. The dome has an ___ shell.", ans: ["inner"], exp: "Teaching tip: Inner shell works together with the outer shell." },
+                      { q: "2. ... and an ___ shell.", ans: ["outer"], exp: "Teaching tip: Outer shell protects and balances the structure." },
+                      { q: "3. Rings made of stone and ___ keep the dome from expanding outwards.", ans: ["wood", "iron", "timber"], exp: "Teaching tip: Tension/reinforcing rings resist outward thrust." },
+                      { q: "4. This machine was used to ___ heavy materials.", ans: ["lift", "raise", "hoist"], exp: "Teaching tip: Hoisting machines lifted heavy stone and brick loads." },
+                      { q: "5. Brunelleschi placed the bricks in a herringbone pattern, with ___ bricks to hold the others in place.", ans: ["vertical", "locking"], exp: "Teaching tip: Locking/vertical bricks help tie the masonry courses together." },
+                      { q: "6. He likely used ___ to guide the placement of the bricks.", ans: ["ropes", "cords", "lines", "string"], exp: "Teaching tip: Guide ropes/cords kept the curve accurate as courses rose." }
                     ]
                   },
                   {
                     id: "c152_ab",
-                    title: "A & B. After Viewing – Tư duy phản biện & So sánh hai công trình",
-                    inst: "Viết câu trả lời: việc không qua đào tạo kiến trúc chính quy có thể giúp Brunelleschi ra sao, và so sánh La Sagrada Família với mái vòm Brunelleschi.",
+                    title: "⚖️ A & B. After Viewing – Critical Thinking & Comparing Landmarks",
+                    inst: "Write how lacking formal architectural training could help Brunelleschi, and compare Brunelleschi’s dome with La Sagrada Família.",
                     type: "essay",
                     placeholder: "A. Without formal architectural training, Brunelleschi could think outside traditional rules...\nB. Brunelleschi’s dome is in Florence, Italy, while La Sagrada Família is in Barcelona, Spain...",
-                    sample: "A. Not having traditional architectural training let Brunelleschi invent bold new methods like building without central scaffolding. B. Brunelleschi’s dome is in Florence, Italy, and is older than La Sagrada Família in Barcelona, Spain; both are religious/architectural landmarks, though La Sagrada Família has taken over a century to build."
+                    sample: "Teaching tip & model response: Have students note one similarity and one difference. Model: 'A. Not having traditional architectural training let Brunelleschi invent bold new methods without being bound by old conventions. B. Brunelleschi’s dome is in Florence, Italy, and is older than La Sagrada Família in Barcelona, Spain; both are major landmarks shaped by ambitious vision.'"
                   }
                 ],
-                note: "Trang 152: Đối chiếu chi tiết kỹ thuật xây dựng mái vòm và so sánh hai công trình kiến trúc."
+                note: "Classroom guide: Play the video twice—first for main ideas (A), then paused at key diagrams for details (B)."
               }
             ];
 
@@ -1357,6 +1711,12 @@
             const cancelResetBtn = document.getElementById("cancel-reset-btn");
             const confirmResetBtn = document.getElementById("confirm-reset-btn");
             const toastEl = document.getElementById("toast");
+            const sparkleLayer = document.getElementById("cute-sparkle-layer");
+            const meteorCanvas = document.getElementById("meteor-canvas");
+            const meteorCtx = meteorCanvas ? meteorCanvas.getContext("2d") : null;
+            const iceCanvas = document.getElementById("ice-trail-canvas");
+            const iceCtx = iceCanvas ? iceCanvas.getContext("2d") : null;
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
             let activeSec = SECTIONS[0].id;
             let selectedChip = null;
@@ -1364,7 +1724,308 @@
             let timerId = null;
             let isDarkTheme = false;
             let isProjectorZoom = false;
+            let localVideoLabel = DEFAULT_LOCAL_VIDEO;
+            let localVideoObjectUrl = "";
             let toastTimer = null;
+
+            // Shooting star animation state (active only in dark mode)
+            let meteorRafId = null;
+            let meteors = [];
+            let nextMeteorAt = 0;
+            let canvasW = 0;
+            let canvasH = 0;
+
+            // Ice cursor trail state
+            let iceRafId = null;
+            let iceRibbon = [];
+            let iceCrystals = [];
+            let lastIceSpawnX = null;
+            let lastIceSpawnY = null;
+
+            function spawnCuteSparkles(x, y, glyphs = ["❄️", "✨", "🩵", "🌸"]) {
+              if (prefersReducedMotion.matches || !sparkleLayer) return;
+              const count = 6;
+              for (let i = 0; i < count; i++) {
+                const el = document.createElement("span");
+                el.className = "cute-sparkle";
+                el.textContent = glyphs[i % glyphs.length];
+                const ox = (Math.random() - 0.5) * 34;
+                const oy = (Math.random() - 0.5) * 18;
+                const dx = (Math.random() - 0.5) * 44;
+                el.style.left = `${x + ox}px`;
+                el.style.top = `${y + oy}px`;
+                el.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+                sparkleLayer.appendChild(el);
+                el.addEventListener("animationend", () => el.remove(), { once: true });
+              }
+            }
+
+            function formatMediaTime(sec) {
+              if (!Number.isFinite(sec) || sec < 0) return "00:00";
+              const total = Math.floor(sec);
+              const mins = Math.floor(total / 60);
+              const secs = total % 60;
+              return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+            }
+
+            function updateRangeFill(rangeEl, pct) {
+              const clamped = Math.max(0, Math.min(100, pct));
+              rangeEl.style.setProperty("--pct", `${clamped}%`);
+            }
+
+            function resizeIceCanvas() {
+              if (!iceCanvas || !iceCtx) return;
+              const dpr = Math.min(window.devicePixelRatio || 1, 2);
+              iceCanvas.width = Math.floor(window.innerWidth * dpr);
+              iceCanvas.height = Math.floor(window.innerHeight * dpr);
+              iceCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function spawnIceAt(x, y) {
+              if (prefersReducedMotion.matches || !iceCtx) return;
+              const now = performance.now();
+              iceRibbon.push({ x, y, t: now, maxAge: 420 });
+              if (iceRibbon.length > 36) iceRibbon.shift();
+
+              if (lastIceSpawnX === null || Math.hypot(x - lastIceSpawnX, y - lastIceSpawnY) >= 14) {
+                lastIceSpawnX = x;
+                lastIceSpawnY = y;
+                const count = 2 + Math.floor(Math.random() * 2);
+                for (let i = 0; i < count; i++) {
+                  const ang = Math.random() * Math.PI * 2;
+                  const spd = 0.35 + Math.random() * 1.15;
+                  iceCrystals.push({
+                    x: x + (Math.random() - 0.5) * 10,
+                    y: y + (Math.random() - 0.5) * 10,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 0.25,
+                    size: 3.5 + Math.random() * 5.5,
+                    rot: Math.random() * Math.PI,
+                    vRot: (Math.random() - 0.5) * 0.08,
+                    alpha: 0.75 + Math.random() * 0.25,
+                    decay: 0.018 + Math.random() * 0.014,
+                    kind: Math.random() < 0.5 ? "shard" : "flake"
+                  });
+                }
+                if (iceCrystals.length > 90) iceCrystals.splice(0, iceCrystals.length - 90);
+              }
+
+              if (!iceRafId) {
+                iceRafId = requestAnimationFrame(stepIceTrail);
+              }
+            }
+
+            function drawIceCrystal(c) {
+              iceCtx.save();
+              iceCtx.translate(c.x, c.y);
+              iceCtx.rotate(c.rot);
+              iceCtx.globalAlpha = Math.max(0, c.alpha);
+
+              const strokeCol = isDarkTheme ? "rgba(186, 230, 253, 0.92)" : "rgba(2, 132, 199, 0.85)";
+              const fillCol = isDarkTheme ? "rgba(125, 211, 252, 0.34)" : "rgba(186, 230, 253, 0.52)";
+
+              iceCtx.strokeStyle = strokeCol;
+              iceCtx.fillStyle = fillCol;
+              iceCtx.lineWidth = 1.25;
+
+              if (c.kind === "shard") {
+                iceCtx.beginPath();
+                iceCtx.moveTo(0, -c.size * 1.35);
+                iceCtx.lineTo(c.size * 0.75, 0);
+                iceCtx.lineTo(0, c.size * 1.35);
+                iceCtx.lineTo(-c.size * 0.75, 0);
+                iceCtx.closePath();
+                iceCtx.fill();
+                iceCtx.stroke();
+              } else {
+                for (let k = 0; k < 3; k++) {
+                  const a = (k * Math.PI) / 3;
+                  const dx = Math.cos(a) * c.size;
+                  const dy = Math.sin(a) * c.size;
+                  iceCtx.beginPath();
+                  iceCtx.moveTo(-dx, -dy);
+                  iceCtx.lineTo(dx, dy);
+                  iceCtx.stroke();
+                }
+              }
+              iceCtx.restore();
+            }
+
+            function stepIceTrail(now) {
+              if (prefersReducedMotion.matches || !iceCtx) {
+                iceRafId = null;
+                return;
+              }
+
+              iceCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+              iceRibbon = iceRibbon.filter(pt => now - pt.t < pt.maxAge);
+              if (iceRibbon.length > 1) {
+                for (let i = 1; i < iceRibbon.length; i++) {
+                  const p0 = iceRibbon[i - 1];
+                  const p1 = iceRibbon[i];
+                  const ageRatio = 1 - (now - p1.t) / p1.maxAge;
+                  if (ageRatio <= 0) continue;
+
+                  iceCtx.beginPath();
+                  iceCtx.moveTo(p0.x, p0.y);
+                  iceCtx.lineTo(p1.x, p1.y);
+                  iceCtx.strokeStyle = isDarkTheme
+                    ? `rgba(125, 211, 252, ${(ageRatio * 0.48).toFixed(3)})`
+                    : `rgba(56, 189, 248, ${(ageRatio * 0.42).toFixed(3)})`;
+                  iceCtx.lineWidth = Math.max(1.5, ageRatio * 7.5);
+                  iceCtx.lineCap = "round";
+                  iceCtx.stroke();
+                }
+              }
+
+              for (let i = iceCrystals.length - 1; i >= 0; i--) {
+                const c = iceCrystals[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.rot += c.vRot;
+                c.alpha -= c.decay;
+                if (c.alpha <= 0) {
+                  iceCrystals.splice(i, 1);
+                  continue;
+                }
+                drawIceCrystal(c);
+              }
+
+              if (iceRibbon.length > 0 || iceCrystals.length > 0) {
+                iceRafId = requestAnimationFrame(stepIceTrail);
+              } else {
+                iceRafId = null;
+              }
+            }
+
+            window.addEventListener("pointermove", (e) => {
+              spawnIceAt(e.clientX, e.clientY);
+            }, { passive: true });
+
+            window.addEventListener("pointerdown", (e) => {
+              spawnIceAt(e.clientX, e.clientY);
+            }, { passive: true });
+
+            function resizeMeteorCanvas() {
+              if (!meteorCanvas || !meteorCtx) return;
+              const dpr = Math.min(window.devicePixelRatio || 1, 2);
+              canvasW = window.innerWidth;
+              canvasH = window.innerHeight;
+              meteorCanvas.width = Math.floor(canvasW * dpr);
+              meteorCanvas.height = Math.floor(canvasH * dpr);
+              meteorCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function spawnMeteor(now) {
+              const angle = (36 + Math.random() * 12) * (Math.PI / 180);
+              const speed = 5.2 + Math.random() * 4.2;
+              const startX = -160 + Math.random() * (canvasW * 0.96);
+              const startY = -30 - Math.random() * 140;
+              const len = 70 + Math.random() * 80;
+              const hueRoll = Math.random();
+              const headColor = hueRoll < 0.28 ? "244, 168, 228" : "255, 255, 255";
+
+              meteors.push({
+                x: startX,
+                y: startY,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                len,
+                alpha: 0.55 + Math.random() * 0.4,
+                width: 1.2 + Math.random() * 1.1,
+                rgb: headColor
+              });
+
+              nextMeteorAt = now + 380 + Math.random() * 850;
+            }
+
+            function stepMeteors(now) {
+              if (!isDarkTheme || prefersReducedMotion.matches || !meteorCtx) {
+                meteorRafId = null;
+                return;
+              }
+
+              meteorCtx.clearRect(0, 0, canvasW, canvasH);
+
+              if (now >= nextMeteorAt && meteors.length < 13) {
+                spawnMeteor(now);
+              }
+
+              for (let i = meteors.length - 1; i >= 0; i--) {
+                const m = meteors[i];
+                m.x += m.vx;
+                m.y += m.vy;
+
+                const mag = Math.hypot(m.vx, m.vy) || 1;
+                const tailX = m.x - (m.vx / mag) * m.len;
+                const tailY = m.y - (m.vy / mag) * m.len;
+
+                const grad = meteorCtx.createLinearGradient(m.x, m.y, tailX, tailY);
+                grad.addColorStop(0, `rgba(${m.rgb}, ${m.alpha})`);
+                grad.addColorStop(0.35, `rgba(244, 168, 228, ${(m.alpha * 0.35).toFixed(3)})`);
+                grad.addColorStop(1, `rgba(${m.rgb}, 0)`);
+
+                meteorCtx.beginPath();
+                meteorCtx.moveTo(tailX, tailY);
+                meteorCtx.lineTo(m.x, m.y);
+                meteorCtx.strokeStyle = grad;
+                meteorCtx.lineWidth = m.width;
+                meteorCtx.lineCap = "round";
+                meteorCtx.stroke();
+
+                meteorCtx.beginPath();
+                meteorCtx.arc(m.x, m.y, m.width * 1.15, 0, Math.PI * 2);
+                meteorCtx.fillStyle = `rgba(${m.rgb}, ${Math.min(1, m.alpha + 0.15)})`;
+                meteorCtx.fill();
+
+                if (m.y - m.len > canvasH + 60 || m.x - m.len > canvasW + 80) {
+                  meteors.splice(i, 1);
+                }
+              }
+
+              meteorRafId = requestAnimationFrame(stepMeteors);
+            }
+
+            function syncMeteorEffect() {
+              if (!meteorCanvas || !meteorCtx) return;
+              if (isDarkTheme && !prefersReducedMotion.matches) {
+                resizeMeteorCanvas();
+                if (meteors.length === 0) {
+                  const now = performance.now();
+                  for (let k = 0; k < 4; k++) {
+                    spawnMeteor(now + k * 140);
+                  }
+                  nextMeteorAt = now + 320;
+                }
+                if (!meteorRafId) {
+                  meteorRafId = requestAnimationFrame(stepMeteors);
+                }
+              } else {
+                if (meteorRafId) {
+                  cancelAnimationFrame(meteorRafId);
+                  meteorRafId = null;
+                }
+                meteors = [];
+                meteorCtx.clearRect(0, 0, canvasW, canvasH);
+              }
+            }
+
+            window.addEventListener("resize", () => {
+              resizeIceCanvas();
+              if (isDarkTheme && !prefersReducedMotion.matches) {
+                resizeMeteorCanvas();
+              }
+            });
+
+            prefersReducedMotion.addEventListener("change", () => {
+              syncMeteorEffect();
+              if (prefersReducedMotion.matches && iceCtx) {
+                iceCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                iceRibbon = [];
+                iceCrystals = [];
+              }
+            });
 
             function shuffleArray(arr) {
               const copy = arr.slice();
@@ -1426,16 +2087,17 @@
               document.body.classList.toggle("dark-theme", isDarkTheme);
               darkBtn.classList.toggle("active-dark", isDarkTheme);
               darkBtn.innerHTML = isDarkTheme ? SUN_ICON : MOON_ICON;
-              const label = isDarkTheme ? "Chuyển sang nền trắng" : "Chuyển sang nền đen";
+              const label = isDarkTheme ? "Switch to light mode" : "Switch to dark mode";
               darkBtn.setAttribute("title", label);
               darkBtn.setAttribute("aria-label", label);
+              syncMeteorEffect();
             }
 
             function applyProjectorZoom(enabled) {
               isProjectorZoom = Boolean(enabled);
               document.body.classList.toggle("projector-zoom", isProjectorZoom);
               zoomBtn.classList.toggle("active-tool", isProjectorZoom);
-              zoomBtn.textContent = isProjectorZoom ? "Phóng to chữ: Bật" : "Phóng to chữ: Tắt";
+              zoomBtn.textContent = isProjectorZoom ? "🔍 Projector Zoom: On" : "🔍 Projector Zoom: Off";
             }
 
             function clearCardAnswers(cEl) {
@@ -1453,7 +2115,7 @@
                   box.classList.remove("open", "drop-up");
                   const trigger = box.querySelector(".dd-trigger");
                   trigger.classList.remove("has-val");
-                  trigger.querySelector(".dd-text").textContent = box.dataset.placeholder || "-- Chọn từ --";
+                  trigger.querySelector(".dd-text").textContent = box.dataset.placeholder || "-- Select word --";
                   box.querySelectorAll(".dd-choice").forEach(c => c.classList.remove("active"));
                 }
 
@@ -1465,7 +2127,7 @@
                 const slot = li.querySelector(".slot");
                 if (slot) {
                   slot.dataset.val = "";
-                  slot.textContent = "Chạm để điền";
+                  slot.textContent = "Tap to fill";
                   slot.classList.remove("f");
                 }
               });
@@ -1514,7 +2176,7 @@
               const sc = cEl.querySelector(".sc");
               if (sc) {
                 const total = ol.querySelectorAll(":scope > li").length;
-                sc.textContent = `Đã hiện đáp án (${total}/${total} câu)`;
+                sc.textContent = `✅ Answers shown (${total}/${total})`;
               }
               saveState();
             }
@@ -1528,7 +2190,15 @@
             }
 
             function saveState() {
-              const state = { activeSec, seconds, isDarkTheme, isProjectorZoom, shuffleOrders, cards: {} };
+              const state = {
+                activeSec,
+                seconds,
+                isDarkTheme,
+                isProjectorZoom,
+                localVideoLabel,
+                shuffleOrders,
+                cards: {}
+              };
               document.querySelectorAll(".card[data-card-id]").forEach(cardEl => {
                 const cid = cardEl.dataset.cardId;
                 const cState = {};
@@ -1571,6 +2241,9 @@
               seconds = saved.seconds;
               tmEl.textContent = formatTime(seconds);
             }
+            if (typeof saved.localVideoLabel === "string" && saved.localVideoLabel.trim()) {
+              localVideoLabel = saved.localVideoLabel;
+            }
             shuffleOrders = (saved.shuffleOrders && Object.keys(saved.shuffleOrders).length)
               ? saved.shuffleOrders
               : buildShuffledOrders();
@@ -1591,7 +2264,7 @@
               const secEl = document.getElementById("sec-" + activeSec);
               if (!secEl) return;
               secEl.querySelectorAll(".card").forEach(cardEl => revealCardAnswers(cardEl));
-              showToast("Đã hiện đáp án cho phần đang mở.");
+              showToast("✅ Revealed answers for this section.");
             });
 
             resetAllBtn.addEventListener("click", openResetModal);
@@ -1617,8 +2290,14 @@
                 document.getElementById("t1").textContent = "▶";
               }
 
+              if (localVideoObjectUrl) {
+                URL.revokeObjectURL(localVideoObjectUrl);
+                localVideoObjectUrl = "";
+              }
+
               seconds = 0;
               tmEl.textContent = "00:00";
+              localVideoLabel = DEFAULT_LOCAL_VIDEO;
               selectedChip = null;
               activeSec = SECTIONS[0].id;
               shuffleOrders = buildShuffledOrders();
@@ -1630,7 +2309,7 @@
               render();
               saveState();
               updateView();
-              showToast("Đã làm mới và trộn lại đáp án toàn bộ Unit 8.");
+              showToast("🔄 Reset and reshuffled all of Unit 8.");
             });
 
             document.addEventListener("click", (e) => {
@@ -1667,14 +2346,14 @@
             const modeBtn = document.getElementById("mode");
             modeBtn.addEventListener("click", () => {
               const isStudent = document.body.classList.toggle("student");
-              modeBtn.textContent = isStudent ? "Teacher Mode" : "Student Mode";
+              modeBtn.textContent = isStudent ? "🎓 Teacher Mode" : "🎒 Student Mode";
               if (isStudent) {
                 applyProjectorZoom(false);
                 document.querySelectorAll(".card[data-card-id]").forEach(cardEl => {
                   clearCardAnswers(cardEl);
                 });
                 saveState();
-                showToast("Đã quay về Student Mode và ẩn đáp án.");
+                showToast("🎒 Returned to Student Mode and cleared answers.");
               }
             });
 
@@ -1765,6 +2444,267 @@
                   </div>
                 `;
 
+                if (sec.video) {
+                  const vCard = document.createElement("div");
+                  vCard.className = "card";
+                  vCard.innerHTML = `<h3>${sec.video.title}</h3><p class="inst">${sec.video.inst}</p>`;
+
+                  const bar = document.createElement("div");
+                  bar.className = "local-video-bar";
+
+                  const statusEl = document.createElement("div");
+                  statusEl.innerHTML = `🎞️ Local file: <span class="local-video-name">${localVideoLabel}</span>`;
+
+                  const fileInput = document.createElement("input");
+                  fileInput.type = "file";
+                  fileInput.accept = "video/*";
+                  fileInput.style.display = "none";
+
+                  const pickBtn = document.createElement("button");
+                  pickBtn.type = "button";
+                  pickBtn.className = "btn-sys btn-mini";
+                  pickBtn.textContent = "📁 Load Local File";
+
+                  const shell = document.createElement("div");
+                  shell.className = "player-shell";
+
+                  const frameBox = document.createElement("div");
+                  frameBox.className = "video-frame-box";
+
+                  const videoEl = document.createElement("video");
+                  videoEl.playsInline = true;
+                  videoEl.preload = "metadata";
+                  videoEl.src = localVideoObjectUrl || DEFAULT_LOCAL_VIDEO;
+
+                  const mascot = document.createElement("div");
+                  mascot.className = "ice-mascot";
+                  mascot.innerHTML = `<span class="blush">✿</span><span class="face">^ ◡ ^</span><span>🧊</span>`;
+                  const mascotFace = mascot.querySelector(".face");
+
+                  let mascotResetTimer = null;
+                  function setMascotMood(faceText, tempMs = 0) {
+                    if (!mascotFace) return;
+                    mascotFace.textContent = faceText;
+                    if (mascotResetTimer) clearTimeout(mascotResetTimer);
+                    if (tempMs > 0) {
+                      mascotResetTimer = setTimeout(() => {
+                        mascotFace.textContent = (!videoEl.paused && !videoEl.ended) ? "♪ ◡ ♪" : "^ ◡ ^";
+                      }, tempMs);
+                    }
+                  }
+
+                  const centerPlay = document.createElement("button");
+                  centerPlay.type = "button";
+                  centerPlay.className = "center-play-btn";
+                  centerPlay.setAttribute("aria-label", "Play video");
+                  centerPlay.textContent = "▶";
+
+                  const deck = document.createElement("div");
+                  deck.className = "v-deck";
+
+                  const scrubWrap = document.createElement("div");
+                  scrubWrap.className = "v-scrubber-wrap";
+
+                  const seekRange = document.createElement("input");
+                  seekRange.type = "range";
+                  seekRange.className = "v-range";
+                  seekRange.min = "0";
+                  seekRange.max = "100";
+                  seekRange.step = "0.1";
+                  seekRange.value = "0";
+                  seekRange.setAttribute("aria-label", "Seek video timeline");
+
+                  const controlsRow = document.createElement("div");
+                  controlsRow.className = "v-controls-row";
+
+                  const leftGroup = document.createElement("div");
+                  leftGroup.className = "v-group";
+
+                  const playBtn = document.createElement("button");
+                  playBtn.type = "button";
+                  playBtn.className = "v-btn primary-play";
+                  playBtn.textContent = "▶ Play";
+
+                  const back10Btn = document.createElement("button");
+                  back10Btn.type = "button";
+                  back10Btn.className = "v-btn";
+                  back10Btn.textContent = "⏪ -10s";
+
+                  const fwd10Btn = document.createElement("button");
+                  fwd10Btn.type = "button";
+                  fwd10Btn.className = "v-btn";
+                  fwd10Btn.textContent = "+10s ⏩";
+
+                  const timeLabel = document.createElement("span");
+                  timeLabel.className = "v-time";
+                  timeLabel.textContent = "00:00 / 00:00";
+
+                  const rightGroup = document.createElement("div");
+                  rightGroup.className = "v-group";
+
+                  const muteBtn = document.createElement("button");
+                  muteBtn.type = "button";
+                  muteBtn.className = "v-btn";
+                  muteBtn.textContent = "🔊";
+                  muteBtn.setAttribute("aria-label", "Toggle mute");
+
+                  const volRange = document.createElement("input");
+                  volRange.type = "range";
+                  volRange.className = "v-range v-vol-range";
+                  volRange.min = "0";
+                  volRange.max = "1";
+                  volRange.step = "0.05";
+                  volRange.value = "1";
+                  volRange.setAttribute("aria-label", "Volume");
+
+                  const speeds = [1, 1.25, 1.5];
+                  let speedIdx = 0;
+                  const speedBtn = document.createElement("button");
+                  speedBtn.type = "button";
+                  speedBtn.className = "v-btn";
+                  speedBtn.textContent = "1x";
+                  speedBtn.setAttribute("aria-label", "Playback speed");
+
+                  const fsBtn = document.createElement("button");
+                  fsBtn.type = "button";
+                  fsBtn.className = "v-btn";
+                  fsBtn.textContent = "⛶";
+                  fsBtn.setAttribute("aria-label", "Toggle fullscreen");
+
+                  function syncPlayUi() {
+                    const isPlaying = !videoEl.paused && !videoEl.ended;
+                    playBtn.textContent = isPlaying ? "❚❚ Pause" : "▶ Play";
+                    centerPlay.textContent = isPlaying ? "❚❚" : "▶";
+                    centerPlay.classList.toggle("hidden", isPlaying);
+                    setMascotMood(isPlaying ? "♪ ◡ ♪" : "^ ◡ ^");
+                  }
+
+                  function togglePlay() {
+                    if (videoEl.paused || videoEl.ended) {
+                      videoEl.play().catch(() => {});
+                    } else {
+                      videoEl.pause();
+                    }
+                  }
+
+                  function syncTimeUi() {
+                    const cur = videoEl.currentTime || 0;
+                    const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : 0;
+                    const pct = dur > 0 ? (cur / dur) * 100 : 0;
+                    seekRange.value = String(pct);
+                    updateRangeFill(seekRange, pct);
+                    timeLabel.textContent = `${formatMediaTime(cur)} / ${formatMediaTime(dur)}`;
+                  }
+
+                  playBtn.addEventListener("click", (ev) => {
+                    togglePlay();
+                    spawnCuteSparkles(ev.clientX, ev.clientY, ["❄️", "♪", "✨"]);
+                  });
+                  centerPlay.addEventListener("click", (ev) => {
+                    togglePlay();
+                    spawnCuteSparkles(ev.clientX, ev.clientY, ["❄️", "♪", "✨"]);
+                  });
+                  videoEl.addEventListener("click", togglePlay);
+
+                  back10Btn.addEventListener("click", (ev) => {
+                    videoEl.currentTime = Math.max(0, (videoEl.currentTime || 0) - 10);
+                    syncTimeUi();
+                    setMascotMood("★ ‿ ★", 900);
+                    spawnCuteSparkles(ev.clientX, ev.clientY, ["⏪", "❄️", "🩵"]);
+                  });
+
+                  fwd10Btn.addEventListener("click", (ev) => {
+                    const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : Infinity;
+                    videoEl.currentTime = Math.min(dur, (videoEl.currentTime || 0) + 10);
+                    syncTimeUi();
+                    setMascotMood("★ ‿ ★", 900);
+                    spawnCuteSparkles(ev.clientX, ev.clientY, ["⏩", "❄️", "🩵"]);
+                  });
+
+                  seekRange.addEventListener("input", () => {
+                    const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : 0;
+                    const pct = Number(seekRange.value);
+                    updateRangeFill(seekRange, pct);
+                    if (dur > 0) {
+                      videoEl.currentTime = (pct / 100) * dur;
+                    }
+                    setMascotMood("★ ‿ ★", 700);
+                  });
+
+                  muteBtn.addEventListener("click", () => {
+                    videoEl.muted = !videoEl.muted;
+                    if (!videoEl.muted && videoEl.volume === 0) {
+                      videoEl.volume = 0.8;
+                      volRange.value = "0.8";
+                    }
+                    const effVol = videoEl.muted ? 0 : videoEl.volume;
+                    muteBtn.textContent = effVol === 0 ? "🔇" : effVol < 0.5 ? "🔉" : "🔊";
+                    updateRangeFill(volRange, effVol * 100);
+                  });
+
+                  volRange.addEventListener("input", () => {
+                    const v = Number(volRange.value);
+                    videoEl.volume = v;
+                    videoEl.muted = v === 0;
+                    muteBtn.textContent = v === 0 ? "🔇" : v < 0.5 ? "🔉" : "🔊";
+                    updateRangeFill(volRange, v * 100);
+                  });
+
+                  speedBtn.addEventListener("click", () => {
+                    speedIdx = (speedIdx + 1) % speeds.length;
+                    const rate = speeds[speedIdx];
+                    videoEl.playbackRate = rate;
+                    speedBtn.textContent = `${rate}x`;
+                    setMascotMood("★ ‿ ★", 900);
+                  });
+
+                  fsBtn.addEventListener("click", () => {
+                    if (document.fullscreenElement === shell) {
+                      document.exitFullscreen().catch(() => {});
+                    } else if (shell.requestFullscreen) {
+                      shell.requestFullscreen().catch(() => {});
+                    } else if (videoEl.webkitEnterFullscreen) {
+                      videoEl.webkitEnterFullscreen();
+                    }
+                  });
+
+                  videoEl.addEventListener("play", syncPlayUi);
+                  videoEl.addEventListener("pause", syncPlayUi);
+                  videoEl.addEventListener("ended", syncPlayUi);
+                  videoEl.addEventListener("loadedmetadata", syncTimeUi);
+                  videoEl.addEventListener("timeupdate", syncTimeUi);
+
+                  pickBtn.addEventListener("click", () => fileInput.click());
+
+                  fileInput.addEventListener("change", (ev) => {
+                    const file = fileInput.files && fileInput.files[0];
+                    if (!file) return;
+                    if (localVideoObjectUrl) URL.revokeObjectURL(localVideoObjectUrl);
+                    localVideoObjectUrl = URL.createObjectURL(file);
+                    localVideoLabel = file.name;
+                    statusEl.innerHTML = `🎞️ Local file: <span class="local-video-name">${localVideoLabel}</span>`;
+                    videoEl.src = localVideoObjectUrl;
+                    videoEl.load();
+                    syncPlayUi();
+                    setMascotMood("✧ ᴗ ✧", 1200);
+                    spawnCuteSparkles(ev.clientX || window.innerWidth * 0.5, ev.clientY || 240);
+                    saveState();
+                    showToast(`🎬 Loaded ${file.name} ~ cute!`);
+                  });
+
+                  scrubWrap.appendChild(seekRange);
+                  leftGroup.append(playBtn, back10Btn, fwd10Btn, timeLabel);
+                  rightGroup.append(muteBtn, volRange, speedBtn, fsBtn);
+                  controlsRow.append(leftGroup, rightGroup);
+                  deck.append(scrubWrap, controlsRow);
+
+                  frameBox.append(videoEl, mascot, centerPlay);
+                  shell.append(frameBox, deck);
+                  bar.append(statusEl, pickBtn, fileInput);
+                  vCard.append(bar, shell);
+                  wrap.appendChild(vCard);
+                }
+
                 sec.cards.forEach((card) => {
                   const cSaved = currentSaved[card.id] || {};
                   const cOrder = shuffleOrders[card.id] || {};
@@ -1807,7 +2747,7 @@
                     if (card.sample) {
                       smp = document.createElement("div");
                       smp.className = "ee tchr";
-                      smp.textContent = "💡 Gợi ý mẫu: " + card.sample;
+                      smp.textContent = "💡 " + card.sample;
                       cEl.appendChild(smp);
                     }
 
@@ -1816,22 +2756,10 @@
                     const btnGroup = document.createElement("div");
                     btnGroup.className = "btn-group";
 
-                    if (smp) {
-                      const btnHint = document.createElement("button");
-                      btnHint.type = "button";
-                      btnHint.className = "btn-sys btn-mini";
-                      btnHint.textContent = "Xem gợi ý";
-                      btnHint.addEventListener("click", () => {
-                        const shown = smp.classList.toggle("force-show");
-                        btnHint.textContent = shown ? "Ẩn gợi ý" : "Xem gợi ý";
-                      });
-                      btnGroup.appendChild(btnHint);
-                    }
-
                     const btnResetCard = document.createElement("button");
                     btnResetCard.type = "button";
                     btnResetCard.className = "btn-sys btn-mini";
-                    btnResetCard.textContent = "Làm lại";
+                    btnResetCard.textContent = "🧹 Clear";
                     btnResetCard.addEventListener("click", () => {
                       ta.value = "";
                       saveState();
@@ -1850,7 +2778,7 @@
                       if (card.type === "select") {
                         const parts = it.q.split("___");
                         const initVal = (cSaved.select && cSaved.select[itemIdx]) || "";
-                        const placeholderText = it.opts[0] || "-- Chọn từ --";
+                        const placeholderText = it.opts[0] || "-- Select word --";
                         const shuffledChoices = (cOrder.selectOpts && cOrder.selectOpts[itemIdx]) || it.opts.slice(1);
                         const box = createDashedDropmenu(placeholderText, shuffledChoices, it.ans, initVal);
                         li.append(parts[0] || "", box, parts[1] || "");
@@ -1893,7 +2821,7 @@
                         const slot = document.createElement("span");
                         const sVal = (cSaved.slots && cSaved.slots[itemIdx]) || "";
                         slot.className = "slot" + (sVal ? " f" : "");
-                        slot.textContent = sVal || "Chạm để điền";
+                        slot.textContent = sVal || "Tap to fill";
                         slot.dataset.ans = it.slot;
                         slot.dataset.val = sVal;
                         slot.addEventListener("click", () => {
@@ -1902,7 +2830,7 @@
                             slot.dataset.val = selectedChip;
                             slot.classList.add("f");
                           } else if (slot.dataset.val) {
-                            slot.textContent = "Chạm để điền";
+                            slot.textContent = "Tap to fill";
                             slot.dataset.val = "";
                             slot.classList.remove("f");
                           }
@@ -1931,23 +2859,23 @@
                     const btnCheck = document.createElement("button");
                     btnCheck.type = "button";
                     btnCheck.className = "btn-pri";
-                    btnCheck.textContent = "Kiểm tra đáp án";
+                    btnCheck.textContent = "✔️ Check Answers";
 
                     const btnShowCardAns = document.createElement("button");
                     btnShowCardAns.type = "button";
                     btnShowCardAns.className = "btn-sys tchr";
-                    btnShowCardAns.textContent = "Hiện đáp án";
+                    btnShowCardAns.textContent = "👁️ Show Answers";
                     btnShowCardAns.addEventListener("click", () => revealCardAnswers(cEl));
 
                     const btnResetCard = document.createElement("button");
                     btnResetCard.type = "button";
                     btnResetCard.className = "btn-sys";
-                    btnResetCard.textContent = "Làm lại";
+                    btnResetCard.textContent = "🧹 Clear";
 
                     const sc = document.createElement("span");
                     sc.className = "sc";
 
-                    btnCheck.addEventListener("click", () => {
+                    btnCheck.addEventListener("click", (ev) => {
                       let right = 0;
                       let answered = 0;
                       const total = ol.querySelectorAll(":scope > li").length;
@@ -1994,8 +2922,12 @@
                       });
 
                       sc.textContent = answered === 0
-                        ? `Chưa chọn câu nào (${total} câu)`
-                        : `Kết quả: ${right} / ${answered} câu đã làm (Tổng ${total} câu)`;
+                        ? `📝 No answers selected (${total} items)`
+                        : `📊 Score: ${right} / ${answered} attempted (${total} items total)`;
+
+                      if (answered > 0 && right === answered) {
+                        spawnCuteSparkles(ev.clientX, ev.clientY, ["✨", "🌸", "❄️", "🩵"]);
+                      }
                       saveState();
                     });
 
@@ -2016,7 +2948,7 @@
                   const tn = document.createElement("details");
                   tn.className = "tn";
                   tn.open = true;
-                  tn.innerHTML = `<summary>📌 Ghi chú dành cho giáo viên</summary><p>${sec.note}</p>`;
+                  tn.innerHTML = `<summary>📌 Teacher Notes</summary><p>${sec.note}</p>`;
                   wrap.appendChild(tn);
                 }
 
@@ -2026,7 +2958,7 @@
                   const prev = document.createElement("button");
                   prev.type = "button";
                   prev.className = "btn-sys";
-                  prev.textContent = "← Phần trước";
+                  prev.textContent = "⬅️ Previous Part";
                   prev.addEventListener("click", () => {
                     activeSec = SECTIONS[idx - 1].id;
                     saveState();
@@ -2041,7 +2973,7 @@
                   const next = document.createElement("button");
                   next.type = "button";
                   next.className = "btn-pri";
-                  next.textContent = "Phần tiếp theo →";
+                  next.textContent = "Next Part ➡️";
                   next.addEventListener("click", () => {
                     activeSec = SECTIONS[idx + 1].id;
                     saveState();
@@ -2075,8 +3007,10 @@
               barEl.style.width = pct + "%";
             }
 
+            resizeIceCanvas();
             render();
             saveState();
+            syncMeteorEffect();
     </script>
 </body>
 </html>
