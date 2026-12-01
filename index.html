@@ -388,6 +388,52 @@
             box-shadow: 0 6px 14px rgba(192, 57, 162, 0.28);
         }
 
+        .video-picker-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            background: var(--pink-soft);
+            border: 1.5px dashed var(--pink-border);
+        }
+
+        .video-picker-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pink-main);
+            color: var(--text);
+            border: 1.5px dashed var(--pink-deep);
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 14.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(157, 43, 132, 0.14);
+        }
+
+            .video-picker-btn.loaded {
+                border-style: solid;
+                background: var(--pink-btn);
+                color: #ffffff;
+            }
+
+        .video-picker-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--subtext);
+        }
+
+            .video-picker-status.loaded {
+                color: var(--ok);
+            }
+
         .teacher-ribbon {
             display: none;
             background: var(--pink-soft);
@@ -541,28 +587,9 @@
             color: var(--muted);
         }
 
-        .local-video-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-            padding: 9px 13px;
-            border-radius: 10px;
-            background: var(--pink-soft);
-            border: 1.5px dashed var(--pink-border);
-            font-size: 13.5px;
-            color: var(--subtext);
-        }
-
-        .local-video-name {
-            font-weight: 700;
-            color: var(--pink-deep);
-            overflow-wrap: anywhere;
-        }
-
-        .player-shell {
+        .video-box {
+            position: relative;
+            width: 100%;
             border-radius: 14px;
             overflow: hidden;
             background: #090b12;
@@ -570,36 +597,13 @@
             box-shadow: 0 12px 28px rgba(15, 16, 24, 0.22);
         }
 
-            .player-shell:fullscreen {
-                border-radius: 0;
-                border: none;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                background: #06070c;
+            .video-box video {
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                display: block;
+                background: #090b12;
+                object-fit: contain;
             }
-
-        .video-frame-box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #090b12;
-            overflow: hidden;
-        }
-
-        .player-shell:fullscreen .video-frame-box {
-            flex: 1;
-            aspect-ratio: auto;
-            width: 100%;
-        }
-
-        .video-frame-box video {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: contain;
-            cursor: pointer;
-        }
 
         .ice-mascot {
             position: absolute;
@@ -640,164 +644,6 @@
             50% {
                 transform: translateY(-4px) rotate(2deg);
             }
-        }
-
-        .center-play-btn {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 68px;
-            height: 68px;
-            min-height: 68px;
-            padding: 0;
-            border-radius: 999px;
-            background: linear-gradient(135deg, #c039a2, #1d4ed8);
-            color: #ffffff;
-            border: 2px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            z-index: 4;
-        }
-
-            .center-play-btn.hidden {
-                opacity: 0;
-                pointer-events: none;
-            }
-
-        @media (hover: hover) {
-            .center-play-btn:hover {
-                transform: translate(-50%, calc(-50% - 5px));
-                background: linear-gradient(135deg, #1d4ed8, #2563eb);
-                border-color: #ffffff;
-                color: #ffffff;
-                box-shadow: 0 18px 34px rgba(29, 78, 216, 0.55);
-            }
-        }
-
-        .v-deck {
-            background: linear-gradient(180deg, rgba(24, 16, 26, 0.96), rgba(14, 12, 20, 0.99));
-            border-top: 1px solid rgba(241, 192, 232, 0.22);
-            padding: 10px 14px 12px;
-            color: #f8f2fa;
-        }
-
-        .v-scrubber-wrap {
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        input[type="range"].v-range {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 7px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #c039a2 var(--pct, 0%), rgba(255, 255, 255, 0.18) var(--pct, 0%));
-            cursor: pointer;
-            outline: none;
-            box-shadow: none;
-            padding: 0;
-            min-height: 0;
-            border: none;
-        }
-
-            input[type="range"].v-range:hover {
-                transform: none;
-                box-shadow: none;
-            }
-
-            input[type="range"].v-range::-webkit-slider-thumb {
-                -webkit-appearance: none;
-                appearance: none;
-                width: 16px;
-                height: 16px;
-                border-radius: 50%;
-                background: #f1c0e8;
-                border: 2px solid #1d4ed8;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-                cursor: pointer;
-                transition: transform 0.15s ease, background 0.15s ease;
-            }
-
-                input[type="range"].v-range::-webkit-slider-thumb:hover {
-                    transform: scale(1.18);
-                    background: #dbeafe;
-                }
-
-            input[type="range"].v-range::-moz-range-thumb {
-                width: 16px;
-                height: 16px;
-                border-radius: 50%;
-                background: #f1c0e8;
-                border: 2px solid #1d4ed8;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-                cursor: pointer;
-            }
-
-        .v-controls-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .v-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .v-btn {
-            background: rgba(255, 255, 255, 0.08);
-            color: #fdf4fc;
-            border: 1px solid rgba(241, 192, 232, 0.34);
-            border-radius: 8px;
-            padding: 5px 10px;
-            min-height: 34px;
-            font-size: 12.5px;
-            font-weight: 700;
-            box-shadow: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-
-            .v-btn.primary-play {
-                background: #c039a2;
-                border-color: #f1c0e8;
-                color: #ffffff;
-                padding: 5px 13px;
-            }
-
-        @media (hover: hover) {
-            .v-btn:hover {
-                transform: translateY(-4px);
-                background: var(--blue-hover-bg);
-                border-color: var(--blue-hover-border);
-                color: var(--blue-hover-text);
-                box-shadow: 0 8px 16px var(--blue-hover-shadow);
-            }
-        }
-
-        .v-time {
-            font-variant-numeric: tabular-nums;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #f4d6ee;
-            padding: 0 4px;
-        }
-
-        .v-vol-range {
-            width: 76px;
-            --pct: 100%;
         }
 
         ol.items {
@@ -981,8 +827,8 @@
                 color: var(--text);
             }
 
-        li input[type="text"] {
-            width: min(12em, 100%);
+        li input[type="text"],
+        .pin-input {
             min-height: 38px;
             text-align: center;
             border-radius: 8px;
@@ -990,18 +836,36 @@
             font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
             font-size: 15px;
             font-weight: 700;
-            margin: 4px;
             background: var(--card);
             color: var(--text);
             border: 1.5px solid var(--pink-border);
         }
 
+        li input[type="text"] {
+            width: min(12em, 100%);
+            margin: 4px;
+        }
+
+        .pin-input {
+            width: 100%;
+            letter-spacing: 0.25em;
+        }
+
             li input[type="text"]:focus,
+            .pin-input:focus,
             textarea:focus {
                 outline: none;
                 border-color: var(--blue-hover-border);
                 box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
             }
+
+        .pin-error {
+            margin: -10px 0 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--no);
+            min-height: 18px;
+        }
 
         .bank {
             display: flex;
@@ -1249,6 +1113,10 @@
             transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+            .modal-card.pin-card {
+                border-left-color: var(--pink-deep);
+            }
+
         .modal-backdrop.open .modal-card {
             transform: translateY(0) scale(1);
         }
@@ -1261,7 +1129,7 @@
         }
 
         .modal-desc {
-            margin: 0 0 20px;
+            margin: 0 0 16px;
             font-size: 14.5px;
             line-height: 1.6;
             color: var(--muted);
@@ -1327,10 +1195,6 @@
                 padding: 18px 16px;
             }
 
-            .v-vol-range {
-                width: 58px;
-            }
-
             .dd-box {
                 display: flex;
                 margin: 8px 0;
@@ -1361,7 +1225,7 @@
                 <span class="unit-tag">🏛️ UNIT 8</span>
                 <div>
                     <h1>Building Wonders: Great Monuments &amp; Architecture</h1>
-                    <small>✨ Pathways 2 Reading &amp; Writing · iembuniuoi</small>
+                    <small>✨ Pathways 2 Reading &amp; Writing · Smallest to Largest Order</small>
                 </div>
             </div>
 
@@ -1376,7 +1240,7 @@
                 </div>
 
                 <button id="dark-btn" class="btn-sys btn-icon" type="button" title="Switch to dark mode" aria-label="Switch to dark mode"></button>
-                <button id="mode" class="btn-pri" type="button">🎓 Teacher Mode</button>
+                <button id="mode" class="btn-pri" type="button">🔒 Teacher Mode</button>
             </div>
         </div>
     </header>
@@ -1412,6 +1276,21 @@
         </div>
     </footer>
 
+    <div id="pin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title" aria-describedby="pin-modal-desc">
+        <div class="modal-card pin-card">
+            <h2 id="pin-modal-title" class="modal-title">🔐 Enter Teacher PIN</h2>
+            <p id="pin-modal-desc" class="modal-desc">
+                Enter the PIN code to unlock <strong>Teacher Mode</strong>.
+            </p>
+            <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off">
+            <div id="pin-error" class="pin-error" role="alert"></div>
+            <div class="modal-actions">
+                <button id="cancel-pin-btn" class="btn-sys" type="button">Cancel</button>
+                <button id="confirm-pin-btn" class="btn-pri" type="button">🔓 Unlock</button>
+            </div>
+        </div>
+    </div>
+
     <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc">
         <div class="modal-card">
             <h2 id="reset-modal-title" class="modal-title">⚠️ Reset all of Unit 8?</h2>
@@ -1428,8 +1307,8 @@
     <div id="toast" class="toast-notice" role="status" aria-live="polite"></div>
 
     <script>
-            const STORAGE_KEY = "pathways2_unit8_cute_v31";
-            const DEFAULT_LOCAL_VIDEO = "./a-daring-design.mp4";
+            const STORAGE_KEY = "pathways2_unit8_cute_v35";
+            const TEACHER_PIN = "2547";
             let memoryFallback = {};
 
             const MOON_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"/></svg>`;
@@ -1657,7 +1536,7 @@
                 min: "20 min",
                 video: {
                   title: "🎥 Video – A Daring Design",
-                  inst: "Plays local video file from your device (default: ./a-daring-design.mp4 in the same folder as this HTML file)."
+                  inst: "Chọn tệp part6 (MP4) trên máy để tải và phát trực tiếp."
                 },
                 cards: [
                   {
@@ -1707,6 +1586,11 @@
             const zoomBtn = document.getElementById("zoom-btn");
             const revealAllBtn = document.getElementById("reveal-all-btn");
             const resetAllBtn = document.getElementById("reset-all-btn");
+            const pinModal = document.getElementById("pin-modal");
+            const pinInput = document.getElementById("pin-input");
+            const pinError = document.getElementById("pin-error");
+            const cancelPinBtn = document.getElementById("cancel-pin-btn");
+            const confirmPinBtn = document.getElementById("confirm-pin-btn");
             const resetModal = document.getElementById("reset-modal");
             const cancelResetBtn = document.getElementById("cancel-reset-btn");
             const confirmResetBtn = document.getElementById("confirm-reset-btn");
@@ -1724,18 +1608,14 @@
             let timerId = null;
             let isDarkTheme = false;
             let isProjectorZoom = false;
-            let localVideoLabel = DEFAULT_LOCAL_VIDEO;
-            let localVideoObjectUrl = "";
             let toastTimer = null;
 
-            // Shooting star animation state (active only in dark mode)
             let meteorRafId = null;
             let meteors = [];
             let nextMeteorAt = 0;
             let canvasW = 0;
             let canvasH = 0;
 
-            // Ice cursor trail state
             let iceRafId = null;
             let iceRibbon = [];
             let iceCrystals = [];
@@ -1758,19 +1638,6 @@
                 sparkleLayer.appendChild(el);
                 el.addEventListener("animationend", () => el.remove(), { once: true });
               }
-            }
-
-            function formatMediaTime(sec) {
-              if (!Number.isFinite(sec) || sec < 0) return "00:00";
-              const total = Math.floor(sec);
-              const mins = Math.floor(total / 60);
-              const secs = total % 60;
-              return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-            }
-
-            function updateRangeFill(rangeEl, pct) {
-              const clamped = Math.max(0, Math.min(100, pct));
-              rangeEl.style.setProperty("--pct", `${clamped}%`);
             }
 
             function resizeIceCanvas() {
@@ -2069,6 +1936,33 @@
               }, 2400);
             }
 
+            const modeBtn = document.getElementById("mode");
+
+            function openPinModal() {
+              pinInput.value = "";
+              pinError.textContent = "";
+              pinModal.classList.add("open");
+              pinInput.focus();
+            }
+
+            function closePinModal() {
+              pinModal.classList.remove("open");
+              pinInput.value = "";
+              pinError.textContent = "";
+            }
+
+            function submitPin() {
+              if (pinInput.value.trim() === TEACHER_PIN) {
+                closePinModal();
+                document.body.classList.remove("student");
+                modeBtn.textContent = "🔓 Teacher Mode";
+                showToast("🔓 Teacher Mode unlocked.");
+              } else {
+                pinError.textContent = "Incorrect PIN. Try again.";
+                pinInput.select();
+              }
+            }
+
             function openResetModal() {
               resetModal.classList.add("open");
               cancelResetBtn.focus();
@@ -2195,7 +2089,6 @@
                 seconds,
                 isDarkTheme,
                 isProjectorZoom,
-                localVideoLabel,
                 shuffleOrders,
                 cards: {}
               };
@@ -2241,9 +2134,6 @@
               seconds = saved.seconds;
               tmEl.textContent = formatTime(seconds);
             }
-            if (typeof saved.localVideoLabel === "string" && saved.localVideoLabel.trim()) {
-              localVideoLabel = saved.localVideoLabel;
-            }
             shuffleOrders = (saved.shuffleOrders && Object.keys(saved.shuffleOrders).length)
               ? saved.shuffleOrders
               : buildShuffledOrders();
@@ -2267,6 +2157,21 @@
               showToast("✅ Revealed answers for this section.");
             });
 
+            cancelPinBtn.addEventListener("click", closePinModal);
+            confirmPinBtn.addEventListener("click", submitPin);
+            pinInput.addEventListener("input", () => {
+              pinError.textContent = "";
+            });
+            pinInput.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                submitPin();
+              }
+            });
+            pinModal.addEventListener("click", (e) => {
+              if (e.target === pinModal) closePinModal();
+            });
+
             resetAllBtn.addEventListener("click", openResetModal);
             cancelResetBtn.addEventListener("click", closeResetModal);
 
@@ -2275,8 +2180,9 @@
             });
 
             document.addEventListener("keydown", (e) => {
-              if (e.key === "Escape" && resetModal.classList.contains("open")) {
-                closeResetModal();
+              if (e.key === "Escape") {
+                if (pinModal.classList.contains("open")) closePinModal();
+                if (resetModal.classList.contains("open")) closeResetModal();
               }
             });
 
@@ -2290,14 +2196,8 @@
                 document.getElementById("t1").textContent = "▶";
               }
 
-              if (localVideoObjectUrl) {
-                URL.revokeObjectURL(localVideoObjectUrl);
-                localVideoObjectUrl = "";
-              }
-
               seconds = 0;
               tmEl.textContent = "00:00";
-              localVideoLabel = DEFAULT_LOCAL_VIDEO;
               selectedChip = null;
               activeSec = SECTIONS[0].id;
               shuffleOrders = buildShuffledOrders();
@@ -2343,11 +2243,13 @@
               saveState();
             });
 
-            const modeBtn = document.getElementById("mode");
             modeBtn.addEventListener("click", () => {
-              const isStudent = document.body.classList.toggle("student");
-              modeBtn.textContent = isStudent ? "🎓 Teacher Mode" : "🎒 Student Mode";
+              const isStudent = document.body.classList.contains("student");
               if (isStudent) {
+                openPinModal();
+              } else {
+                document.body.classList.add("student");
+                modeBtn.textContent = "🔒 Teacher Mode";
                 applyProjectorZoom(false);
                 document.querySelectorAll(".card[data-card-id]").forEach(cardEl => {
                   clearCardAnswers(cardEl);
@@ -2449,259 +2351,67 @@
                   vCard.className = "card";
                   vCard.innerHTML = `<h3>${sec.video.title}</h3><p class="inst">${sec.video.inst}</p>`;
 
-                  const bar = document.createElement("div");
-                  bar.className = "local-video-bar";
-
-                  const statusEl = document.createElement("div");
-                  statusEl.innerHTML = `🎞️ Local file: <span class="local-video-name">${localVideoLabel}</span>`;
+                  const pickerBar = document.createElement("div");
+                  pickerBar.className = "video-picker-bar";
 
                   const fileInput = document.createElement("input");
                   fileInput.type = "file";
-                  fileInput.accept = "video/*";
+                  fileInput.accept = "video/*,.mp4";
+                  fileInput.id = "local-video-input";
                   fileInput.style.display = "none";
 
                   const pickBtn = document.createElement("button");
                   pickBtn.type = "button";
-                  pickBtn.className = "btn-sys btn-mini";
-                  pickBtn.textContent = "📁 Load Local File";
+                  pickBtn.className = "video-picker-btn";
+                  pickBtn.innerHTML = `<span>🎬</span><span>Chọn tệp video part6</span>`;
+                  pickBtn.addEventListener("click", () => fileInput.click());
 
-                  const shell = document.createElement("div");
-                  shell.className = "player-shell";
+                  const fileStatus = document.createElement("span");
+                  fileStatus.className = "video-picker-status";
+                  fileStatus.textContent = "Chưa tải tệp · E:\\lew\\part6";
 
-                  const frameBox = document.createElement("div");
-                  frameBox.className = "video-frame-box";
+                  const videoBox = document.createElement("div");
+                  videoBox.className = "video-box";
 
                   const videoEl = document.createElement("video");
+                  videoEl.id = "player";
+                  videoEl.controls = true;
                   videoEl.playsInline = true;
                   videoEl.preload = "metadata";
-                  videoEl.src = localVideoObjectUrl || DEFAULT_LOCAL_VIDEO;
 
                   const mascot = document.createElement("div");
                   mascot.className = "ice-mascot";
                   mascot.innerHTML = `<span class="blush">✿</span><span class="face">^ ◡ ^</span><span>🧊</span>`;
                   const mascotFace = mascot.querySelector(".face");
 
-                  let mascotResetTimer = null;
-                  function setMascotMood(faceText, tempMs = 0) {
-                    if (!mascotFace) return;
-                    mascotFace.textContent = faceText;
-                    if (mascotResetTimer) clearTimeout(mascotResetTimer);
-                    if (tempMs > 0) {
-                      mascotResetTimer = setTimeout(() => {
-                        mascotFace.textContent = (!videoEl.paused && !videoEl.ended) ? "♪ ◡ ♪" : "^ ◡ ^";
-                      }, tempMs);
-                    }
-                  }
-
-                  const centerPlay = document.createElement("button");
-                  centerPlay.type = "button";
-                  centerPlay.className = "center-play-btn";
-                  centerPlay.setAttribute("aria-label", "Play video");
-                  centerPlay.textContent = "▶";
-
-                  const deck = document.createElement("div");
-                  deck.className = "v-deck";
-
-                  const scrubWrap = document.createElement("div");
-                  scrubWrap.className = "v-scrubber-wrap";
-
-                  const seekRange = document.createElement("input");
-                  seekRange.type = "range";
-                  seekRange.className = "v-range";
-                  seekRange.min = "0";
-                  seekRange.max = "100";
-                  seekRange.step = "0.1";
-                  seekRange.value = "0";
-                  seekRange.setAttribute("aria-label", "Seek video timeline");
-
-                  const controlsRow = document.createElement("div");
-                  controlsRow.className = "v-controls-row";
-
-                  const leftGroup = document.createElement("div");
-                  leftGroup.className = "v-group";
-
-                  const playBtn = document.createElement("button");
-                  playBtn.type = "button";
-                  playBtn.className = "v-btn primary-play";
-                  playBtn.textContent = "▶ Play";
-
-                  const back10Btn = document.createElement("button");
-                  back10Btn.type = "button";
-                  back10Btn.className = "v-btn";
-                  back10Btn.textContent = "⏪ -10s";
-
-                  const fwd10Btn = document.createElement("button");
-                  fwd10Btn.type = "button";
-                  fwd10Btn.className = "v-btn";
-                  fwd10Btn.textContent = "+10s ⏩";
-
-                  const timeLabel = document.createElement("span");
-                  timeLabel.className = "v-time";
-                  timeLabel.textContent = "00:00 / 00:00";
-
-                  const rightGroup = document.createElement("div");
-                  rightGroup.className = "v-group";
-
-                  const muteBtn = document.createElement("button");
-                  muteBtn.type = "button";
-                  muteBtn.className = "v-btn";
-                  muteBtn.textContent = "🔊";
-                  muteBtn.setAttribute("aria-label", "Toggle mute");
-
-                  const volRange = document.createElement("input");
-                  volRange.type = "range";
-                  volRange.className = "v-range v-vol-range";
-                  volRange.min = "0";
-                  volRange.max = "1";
-                  volRange.step = "0.05";
-                  volRange.value = "1";
-                  volRange.setAttribute("aria-label", "Volume");
-
-                  const speeds = [1, 1.25, 1.5];
-                  let speedIdx = 0;
-                  const speedBtn = document.createElement("button");
-                  speedBtn.type = "button";
-                  speedBtn.className = "v-btn";
-                  speedBtn.textContent = "1x";
-                  speedBtn.setAttribute("aria-label", "Playback speed");
-
-                  const fsBtn = document.createElement("button");
-                  fsBtn.type = "button";
-                  fsBtn.className = "v-btn";
-                  fsBtn.textContent = "⛶";
-                  fsBtn.setAttribute("aria-label", "Toggle fullscreen");
-
-                  function syncPlayUi() {
-                    const isPlaying = !videoEl.paused && !videoEl.ended;
-                    playBtn.textContent = isPlaying ? "❚❚ Pause" : "▶ Play";
-                    centerPlay.textContent = isPlaying ? "❚❚" : "▶";
-                    centerPlay.classList.toggle("hidden", isPlaying);
-                    setMascotMood(isPlaying ? "♪ ◡ ♪" : "^ ◡ ^");
-                  }
-
-                  function togglePlay() {
-                    if (videoEl.paused || videoEl.ended) {
-                      videoEl.play().catch(() => {});
-                    } else {
-                      videoEl.pause();
-                    }
-                  }
-
-                  function syncTimeUi() {
-                    const cur = videoEl.currentTime || 0;
-                    const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : 0;
-                    const pct = dur > 0 ? (cur / dur) * 100 : 0;
-                    seekRange.value = String(pct);
-                    updateRangeFill(seekRange, pct);
-                    timeLabel.textContent = `${formatMediaTime(cur)} / ${formatMediaTime(dur)}`;
-                  }
-
-                  playBtn.addEventListener("click", (ev) => {
-                    togglePlay();
-                    spawnCuteSparkles(ev.clientX, ev.clientY, ["❄️", "♪", "✨"]);
-                  });
-                  centerPlay.addEventListener("click", (ev) => {
-                    togglePlay();
-                    spawnCuteSparkles(ev.clientX, ev.clientY, ["❄️", "♪", "✨"]);
-                  });
-                  videoEl.addEventListener("click", togglePlay);
-
-                  back10Btn.addEventListener("click", (ev) => {
-                    videoEl.currentTime = Math.max(0, (videoEl.currentTime || 0) - 10);
-                    syncTimeUi();
-                    setMascotMood("★ ‿ ★", 900);
-                    spawnCuteSparkles(ev.clientX, ev.clientY, ["⏪", "❄️", "🩵"]);
-                  });
-
-                  fwd10Btn.addEventListener("click", (ev) => {
-                    const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : Infinity;
-                    videoEl.currentTime = Math.min(dur, (videoEl.currentTime || 0) + 10);
-                    syncTimeUi();
-                    setMascotMood("★ ‿ ★", 900);
-                    spawnCuteSparkles(ev.clientX, ev.clientY, ["⏩", "❄️", "🩵"]);
-                  });
-
-                  seekRange.addEventListener("input", () => {
-                    const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : 0;
-                    const pct = Number(seekRange.value);
-                    updateRangeFill(seekRange, pct);
-                    if (dur > 0) {
-                      videoEl.currentTime = (pct / 100) * dur;
-                    }
-                    setMascotMood("★ ‿ ★", 700);
-                  });
-
-                  muteBtn.addEventListener("click", () => {
-                    videoEl.muted = !videoEl.muted;
-                    if (!videoEl.muted && videoEl.volume === 0) {
-                      videoEl.volume = 0.8;
-                      volRange.value = "0.8";
-                    }
-                    const effVol = videoEl.muted ? 0 : videoEl.volume;
-                    muteBtn.textContent = effVol === 0 ? "🔇" : effVol < 0.5 ? "🔉" : "🔊";
-                    updateRangeFill(volRange, effVol * 100);
-                  });
-
-                  volRange.addEventListener("input", () => {
-                    const v = Number(volRange.value);
-                    videoEl.volume = v;
-                    videoEl.muted = v === 0;
-                    muteBtn.textContent = v === 0 ? "🔇" : v < 0.5 ? "🔉" : "🔊";
-                    updateRangeFill(volRange, v * 100);
-                  });
-
-                  speedBtn.addEventListener("click", () => {
-                    speedIdx = (speedIdx + 1) % speeds.length;
-                    const rate = speeds[speedIdx];
-                    videoEl.playbackRate = rate;
-                    speedBtn.textContent = `${rate}x`;
-                    setMascotMood("★ ‿ ★", 900);
-                  });
-
-                  fsBtn.addEventListener("click", () => {
-                    if (document.fullscreenElement === shell) {
-                      document.exitFullscreen().catch(() => {});
-                    } else if (shell.requestFullscreen) {
-                      shell.requestFullscreen().catch(() => {});
-                    } else if (videoEl.webkitEnterFullscreen) {
-                      videoEl.webkitEnterFullscreen();
-                    }
-                  });
-
-                  videoEl.addEventListener("play", syncPlayUi);
-                  videoEl.addEventListener("pause", syncPlayUi);
-                  videoEl.addEventListener("ended", syncPlayUi);
-                  videoEl.addEventListener("loadedmetadata", syncTimeUi);
-                  videoEl.addEventListener("timeupdate", syncTimeUi);
-
-                  pickBtn.addEventListener("click", () => fileInput.click());
-
-                  fileInput.addEventListener("change", (ev) => {
+                  let currentObjectUrl = null;
+                  fileInput.addEventListener("change", () => {
                     const file = fileInput.files && fileInput.files[0];
                     if (!file) return;
-                    if (localVideoObjectUrl) URL.revokeObjectURL(localVideoObjectUrl);
-                    localVideoObjectUrl = URL.createObjectURL(file);
-                    localVideoLabel = file.name;
-                    statusEl.innerHTML = `🎞️ Local file: <span class="local-video-name">${localVideoLabel}</span>`;
-                    videoEl.src = localVideoObjectUrl;
+                    if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+                    currentObjectUrl = URL.createObjectURL(file);
+                    videoEl.src = currentObjectUrl;
                     videoEl.load();
-                    syncPlayUi();
-                    setMascotMood("✧ ᴗ ✧", 1200);
-                    spawnCuteSparkles(ev.clientX || window.innerWidth * 0.5, ev.clientY || 240);
-                    saveState();
-                    showToast(`🎬 Loaded ${file.name} ~ cute!`);
+                    videoEl.play().catch(() => {});
+                    pickBtn.classList.add("loaded");
+                    pickBtn.innerHTML = `<span>🔁</span><span>Đổi tệp video</span>`;
+                    fileStatus.classList.add("loaded");
+                    fileStatus.textContent = `✓ Sẵn sàng phát: ${file.name}`;
                   });
 
-                  scrubWrap.appendChild(seekRange);
-                  leftGroup.append(playBtn, back10Btn, fwd10Btn, timeLabel);
-                  rightGroup.append(muteBtn, volRange, speedBtn, fsBtn);
-                  controlsRow.append(leftGroup, rightGroup);
-                  deck.append(scrubWrap, controlsRow);
+                  videoEl.addEventListener("play", () => {
+                    if (mascotFace) mascotFace.textContent = "♪ ◡ ♪";
+                  });
+                  videoEl.addEventListener("pause", () => {
+                    if (mascotFace) mascotFace.textContent = "^ ◡ ^";
+                  });
+                  videoEl.addEventListener("ended", () => {
+                    if (mascotFace) mascotFace.textContent = "^ ◡ ^";
+                  });
 
-                  frameBox.append(videoEl, mascot, centerPlay);
-                  shell.append(frameBox, deck);
-                  bar.append(statusEl, pickBtn, fileInput);
-                  vCard.append(bar, shell);
+                  pickerBar.append(pickBtn, fileInput, fileStatus);
+                  videoBox.append(videoEl, mascot);
+                  vCard.append(pickerBar, videoBox);
                   wrap.appendChild(vCard);
                 }
 
